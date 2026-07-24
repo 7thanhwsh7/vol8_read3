@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>G.EDU — IELTS Reading Test 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   G.EDU — IELTS READING TEST — UX/UI TEMPLATE
+   ------------------------------------------------------------
+   Cách dùng: phần nội dung đề (passages, questions, đáp án) do
+   AI Studio xử lý và chèn vào các vùng [PLACEHOLDER]. File này
+   chịu trách nhiệm toàn bộ khung UX/UI + logic vận hành.
+   ============================================================ */
+
+:root{
+  --navy: #1a1208;
+  --navy-deep: #0f0a05;
+  --gold: #D4AF37;
+  --gold-soft: #e8cf7a;
+  --cream: #fdfcfb;
+  --ink: #2d3436;
+  --ink-soft: #6b6560;
+  --line: #e8e2d8;
+  --flag: #e17055;
+  --danger: #c0392b;
+  --success: #2e7d4f;
+
+  --hl-yellow: #fff176;
+  --hl-green: #a5d6a7;
+  --hl-blue: #90caf9;
+  --hl-pink: #f48fb1;
+
+  --sidebar-w: 280px;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Be Vietnam Pro', sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  overflow:hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection{ background: var(--gold-soft); color: var(--navy); }
+button{ font-family: inherit; cursor:pointer; border:none; background:none; }
+input, select, textarea{ font-family: inherit; }
+::-webkit-scrollbar{ width:9px; height:9px; }
+::-webkit-scrollbar-track{ background: transparent; }
+::-webkit-scrollbar-thumb{ background: #c9c0ad; border-radius:10px; }
+::-webkit-scrollbar-thumb:hover{ background: var(--gold); }
+
+.screen{ display:none; width:100%; height:100%; }
+.screen.active{ display:flex; }
+
+/* ============================================================
+   1. LOGIN SCREEN
+   ============================================================ */
+#screen-login{
+  align-items:center; justify-content:center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(212,175,55,0.08), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(212,175,55,0.06), transparent 45%),
+    var(--navy-deep);
+  position:relative;
+}
+#screen-login::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  pointer-events:none;
+}
+.login-card{
+  position:relative;
+  width:min(440px, 92vw);
+  background: var(--cream);
+  border-radius:18px;
+  padding:44px 40px 36px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  text-align:center;
+  animation: cardIn .6s cubic-bezier(.22,1,.36,1);
+}
+@keyframes cardIn{ from{ opacity:0; transform:translateY(18px) scale(.98);} to{opacity:1; transform:none;} }
+.login-logo{
+  font-family: var(--font-display);
+  font-weight:700; font-size:30px; letter-spacing:2px;
+  color: var(--navy); margin-bottom:2px;
+}
+.login-logo span{ color: var(--gold); }
+.login-sub{
+  font-size:12.5px; letter-spacing:3px; text-transform:uppercase;
+  color: var(--ink-soft); margin-bottom:6px; font-weight:600;
+}
+.login-test-name{
+  font-family: var(--font-display);
+  font-size:17px; color: var(--gold); font-style:italic; margin-bottom:26px;
+}
+.login-divider{
+  width:46px; height:2px; background:var(--gold); margin:0 auto 26px; border-radius:2px;
+}
+.login-field{ text-align:left; margin-bottom:16px; }
+.login-field label{
+  display:block; font-size:11.5px; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; color: var(--ink-soft); margin-bottom:7px;
+}
+.login-field input{
+  width:100%; padding:13px 14px; border:1.5px solid var(--line); border-radius:9px;
+  font-size:15px; font-weight:600; letter-spacing:0.5px; color:var(--navy);
+  background:#fff; transition: border-color .2s, box-shadow .2s;
+  text-transform:uppercase;
+}
+.login-field input::placeholder{ text-transform:none; font-weight:400; color:#b6afa2; font-size:13px; }
+.login-field input:focus{ outline:none; border-color: var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,0.18); }
+.login-note{
+  font-size:12px; line-height:1.6; color: var(--ink-soft); background:#f6f2e9;
+  border-radius:9px; padding:12px 13px; margin: 18px 0 22px; text-align:left;
+  border-left:3px solid var(--gold);
+}
+.login-btn{
+  width:100%; padding:14px; border-radius:9px; background: var(--navy);
+  color: var(--gold); font-weight:700; font-size:14.5px; letter-spacing:1.5px;
+  text-transform:uppercase; transition: transform .15s, box-shadow .15s, background .2s;
+}
+.login-btn:hover{ background: var(--navy-deep); box-shadow:0 8px 22px rgba(0,0,0,0.25); transform:translateY(-1px); }
+.login-btn:active{ transform:translateY(0); }
+.login-error{
+  display:none; color: var(--danger); font-size:12.5px; font-weight:600;
+  margin-top:12px; text-align:left;
+}
+
+/* ============================================================
+   2. EXAM SCREEN — LAYOUT (TOP BAR + 2 PANELS)
+   ============================================================ */
+#screen-exam{ display:none; height:100%; width:100%; }
+#screen-exam.active{ display:flex; }
+
+.exam-shell{
+  display:flex; flex-direction:column; width:100%; height:100%;
+}
+
+/* ---- Top Bar ---- */
+.topbar{
+  background: var(--navy); color:#fff; flex-shrink:0;
+  display:flex; align-items:center; gap:0;
+  height:52px; border-bottom:2px solid rgba(212,175,55,0.3);
+  padding:0; overflow:hidden;
+}
+.tb-brand{
+  display:flex; align-items:center; gap:10px;
+  padding:0 16px; border-right:1px solid rgba(255,255,255,0.1);
+  flex-shrink:0; height:100%;
+}
+.tb-brand-logo{
+  font-family: var(--font-display); font-weight:700; font-size:17px;
+  color: var(--gold); letter-spacing:1.5px; line-height:1;
+}
+.tb-brand-sub{
+  font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase;
+  color:rgba(255,255,255,0.4); margin-top:3px;
+}
+.tb-student{
+  padding:0 14px; border-right:1px solid rgba(255,255,255,0.1);
+  font-size:11.5px; color:rgba(255,255,255,0.7); flex-shrink:0;
+  white-space:nowrap; height:100%; display:flex; align-items:center; gap:4px;
+}
+.tb-student b{ color:#fff; font-weight:600; }
+
+/* Question Map nằm ngang inline */
+.tb-qmap-wrap{
+  flex:1; padding:0 12px; height:100%; display:flex; align-items:center; gap:10px;
+  overflow:hidden; min-width:0;
+}
+.tb-qmap-label{
+  font-size:9px; letter-spacing:1px; text-transform:uppercase;
+  color:rgba(255,255,255,0.35); white-space:nowrap; flex-shrink:0;
+}
+.qmap{
+  display:flex; flex-wrap:nowrap; gap:3px; overflow-x:auto; flex:1;
+  scrollbar-width:none; /* Firefox */
+}
+.qmap::-webkit-scrollbar{ display:none; }
+.qmap-cell{
+  flex-shrink:0; width:24px; height:24px;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:4px; border:1px solid rgba(255,255,255,0.18);
+  font-size:9.5px; font-weight:600; color:rgba(255,255,255,0.5);
+  background:rgba(255,255,255,0.03); transition: all .12s; cursor:pointer;
+}
+.qmap-cell:hover{ border-color: var(--gold); color:#fff; }
+.qmap-cell.answered{ background: var(--gold); border-color:var(--gold); color: var(--navy); }
+.qmap-cell.flagged{ border-color: var(--flag); color: var(--flag); }
+.qmap-cell.answered.flagged{ background: var(--gold); border-color: var(--flag); color: var(--navy); position:relative; }
+.qmap-cell.answered.flagged::after{
+  content:""; position:absolute; top:-2px; right:-2px; width:5px; height:5px;
+  border-radius:50%; background: var(--flag); border:1px solid var(--navy);
+}
+.qmap-cell.current{ outline:2px solid #fff; outline-offset:1px; }
+.tb-map-progress{
+  font-size:10px; font-weight:700; color:rgba(255,255,255,0.5); white-space:nowrap; flex-shrink:0;
+}
+
+/* Timer + Actions */
+.tb-timer-wrap{
+  padding:0 14px; border-left:1px solid rgba(255,255,255,0.1);
+  border-right:1px solid rgba(255,255,255,0.1);
+  height:100%; display:flex; align-items:center; gap:6px; flex-shrink:0;
+}
+.tb-timer-label{ font-size:9px; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.4); }
+.sb-timer{
+  font-family: var(--font-display); font-weight:700; font-size:20px; color:#fff;
+  font-variant-numeric: tabular-nums; line-height:1; letter-spacing:1px;
+}
+.sb-timer.warn{ color: var(--flag); animation: pulseWarn 1s infinite; }
+@keyframes pulseWarn{ 0%,100%{opacity:1;} 50%{opacity:.55;} }
+
+.tb-actions{
+  display:flex; align-items:center; gap:8px; padding:0 14px; height:100%; flex-shrink:0;
+}
+.sb-btn{
+  height:32px; padding:0 12px; border-radius:7px; font-size:11px; font-weight:700;
+  letter-spacing:0.8px; text-transform:uppercase; transition: all .15s;
+  white-space:nowrap; display:flex; align-items:center; gap:5px;
+}
+.sb-btn-flag{
+  background:transparent; border:1.5px solid var(--flag); color: var(--flag);
+}
+.sb-btn-flag:hover{ background: rgba(225,112,85,0.15); }
+.sb-btn-submit{
+  background: transparent; border:1.5px solid var(--gold); color: var(--gold);
+}
+.sb-btn-submit:hover{ background: var(--gold); color: var(--navy); }
+
+/* ---- Main exam area ---- */
+.exam-main{ flex:1; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+
+.tabs-bar{
+  display:flex; gap:4px; padding:0 18px; background:#fff; border-bottom:2px solid var(--navy);
+  flex-shrink:0;
+}
+.tab-btn{
+  padding:13px 22px; font-size:13.5px; font-weight:600; color: var(--ink-soft);
+  border-radius:8px 8px 0 0; transition:all .15s; position:relative; top:1px;
+}
+.tab-btn:hover{ color: var(--navy); background:#f6f2e9; }
+.tab-btn.active{ color: var(--navy); background: var(--cream); border:2px solid var(--navy); border-bottom:2px solid var(--cream); }
+
+.split-container{
+  flex:1; display:flex; min-height:0; position:relative;
+  user-select:text;
+}
+.split-container.locked-select{ user-select:none; }
+
+.panel{
+  height:100%; overflow-y:auto; background:#fff;
+}
+.panel-left{ width:50%; padding:34px 38px; border-right:1px solid var(--line); }
+.panel-right{ width:50%; padding:34px 38px; background: var(--cream); }
+
+.resizer{
+  width:7px; cursor:col-resize; background: var(--line); flex-shrink:0;
+  transition: background .15s; position:relative;
+}
+.resizer:hover, .resizer.active{ background: var(--gold); }
+.resizer::after{
+  content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:3px; height:34px; border-radius:3px; background:rgba(0,0,0,0.15);
+}
+
+.passage-title{
+  font-family: var(--font-display); font-weight:700; font-size:21px; color: var(--navy);
+  margin-bottom:4px;
+}
+.passage-meta{ font-size:11.5px; color: var(--ink-soft); text-transform:uppercase; letter-spacing:1px; margin-bottom:22px; }
+.passage-body{ font-size:15px; line-height:1.85; color:#33302b; }
+.passage-body p{ margin-bottom:16px; text-align:justify; }
+.passage-body strong{ color: var(--navy); }
+
+.qgroup{ margin-bottom:32px; }
+.qgroup-instructions{
+  background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold);
+  border-radius:8px; padding:14px 16px; margin-bottom:16px; font-size:13.5px; line-height:1.6; color: var(--ink);
+}
+.qgroup-instructions b{ color:var(--navy); }
+
+.qitem{
+  display:flex; gap:12px; padding:14px 14px 14px 10px; border-radius:10px;
+  margin-bottom:8px; background:#fff; border:1px solid var(--line);
+  scroll-margin-top: 24px; transition: border-color .2s, box-shadow .2s;
+}
+.qitem:hover{ border-color:#d8cfba; }
+.qitem.answered{ border-left:3px solid var(--gold); }
+.qitem.flagged{ box-shadow: inset 3px 0 0 var(--flag); }
+
+.qnum{
+  flex-shrink:0; width:30px; height:30px; border-radius:50%;
+  background: var(--navy); color: var(--gold); font-weight:700; font-size:13px;
+  display:flex; align-items:center; justify-content:center;
+}
+.qbody{ flex:1; min-width:0; }
+.qtext{ font-size:14.5px; line-height:1.6; margin-bottom:10px; color: var(--ink); }
+
+.qflag-btn{
+  flex-shrink:0; width:22px; height:22px; border-radius:6px; border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:12px;
+  color:#c9c0ad; transition: all .15s; align-self:flex-start;
+}
+.qflag-btn:hover{ border-color: var(--flag); }
+.qflag-btn.on{ background: var(--flag); border-color: var(--flag); color:#fff; }
+
+/* answer inputs */
+.ans-text{
+  width:100%; max-width:260px; padding:9px 11px; border:1.5px solid var(--line);
+  border-radius:7px; font-size:14px; font-weight:500; color: var(--navy); background:#fff;
+}
+.ans-text:focus{ outline:none; border-color: var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,0.15); }
+
+/* ---- Cloze / Note-completion block ---- */
+.cloze-block{
+  background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold);
+  border-radius:10px; padding:20px 22px; margin-bottom:12px;
+  scroll-margin-top: 24px;
+}
+.cloze-block.has-flag{ box-shadow: inset 3px 0 0 var(--flag); }
+.cloze-title{
+  font-family: var(--font-display); font-weight:700; font-size:15px;
+  color: var(--navy); text-align:center; margin-bottom:16px;
+}
+.cloze-subheading{
+  font-weight:700; font-size:13.5px; color: var(--navy); margin:14px 0 8px;
+}
+.cloze-subheading:first-child{ margin-top:0; }
+.cloze-bullets{ list-style:disc; padding-left:20px; margin:0; }
+.cloze-bullet{
+  font-size:13.5px; line-height:1.75; color: var(--ink); margin-bottom:4px;
+}
+.cloze-bullet.plain{ list-style:none; margin-left:-20px; padding-left:0; }
+.cloze-inline{
+  display:inline-flex; align-items:center; gap:0;
+  vertical-align:middle; margin:0 4px;
+  border:1.5px solid var(--line); border-radius:6px; background:#fdfaf5;
+  transition: border-color .15s;
+}
+.cloze-inline:focus-within{ border-color: var(--gold); box-shadow:0 0 0 2px rgba(212,175,55,0.18); background:#fff; }
+.cloze-inline.answered{ border-color: var(--gold-soft); }
+.cloze-qnum{
+  font-size:10.5px; font-weight:700; color: var(--ink-soft);
+  padding:0 5px 0 7px; white-space:nowrap; line-height:1;
+  border-right:1px solid var(--line); align-self:stretch; display:flex; align-items:center;
+}
+.cloze-input{
+  border:none; background:transparent; outline:none;
+  font-size:13.5px; font-weight:500; color: var(--navy);
+  padding:5px 8px; width:130px; font-family: inherit;
+}
+.cloze-input.wide{ width:180px; }
+.cloze-input::placeholder{ color:#c5bdb0; font-size:12px; }
+
+/* ---- Summary completion block ---- */
+.wordbank{
+  background:#f1ede4; border-radius:8px; padding:11px 14px;
+  font-size:13px; line-height:1.9; color: var(--ink); margin-bottom:12px;
+}
+.wordbank-entry{ margin-right:16px; white-space:nowrap; display:inline-block; }
+.wordbank-entry b{ color: var(--navy); margin-right:4px; }
+.summary-block{
+  background:#fdfaf5; border:1px solid var(--line); border-left:3px solid var(--gold);
+  border-radius:10px; padding:16px 18px; margin-bottom:16px;
+  font-size:13.5px; line-height:2; color: var(--ink); font-style:italic;
+}
+.summary-blank{
+  display:inline-flex; align-items:center; vertical-align:middle;
+  margin:0 2px; border:1.5px solid var(--gold-soft); border-radius:5px;
+  background:#fff; font-style:normal; font-size:11.5px; font-weight:700;
+  color: var(--gold); padding:1px 7px; white-space:nowrap;
+}
+
+.ans-select{
+  padding:9px 11px; border:1.5px solid var(--line); border-radius:7px; font-size:14px;
+  background:#fff; color: var(--navy); font-weight:500; min-width:90px;
+}
+.ans-select:focus{ outline:none; border-color: var(--gold); }
+
+.ans-options{ display:flex; flex-direction:column; gap:8px; }
+.ans-opt{
+  display:flex; align-items:flex-start; gap:9px; padding:9px 11px; border-radius:7px;
+  border:1.5px solid var(--line); cursor:pointer; transition: all .15s; background:#fff;
+}
+.ans-opt:hover{ border-color: var(--gold-soft); background:#fdfaf0; }
+.ans-opt input{ margin-top:2px; accent-color: var(--gold); flex-shrink:0; }
+.ans-opt span{ font-size:13.5px; line-height:1.5; }
+.ans-opt.checked{ border-color: var(--gold); background:#fdfaf0; }
+
+/* highlight marks */
+.hl-yellow{ background: var(--hl-yellow); border-radius:2px; }
+.hl-green{ background: var(--hl-green); border-radius:2px; }
+.hl-blue{ background: var(--hl-blue); border-radius:2px; }
+.hl-pink{ background: var(--hl-pink); border-radius:2px; }
+
+/* highlight floating toolbar */
+.hl-toolbar{
+  position:fixed; display:none; gap:6px; background: var(--navy); padding:7px 8px;
+  border-radius:10px; box-shadow:0 10px 28px rgba(0,0,0,0.3); z-index:500;
+  align-items:center;
+}
+.hl-toolbar.show{ display:flex; }
+.hl-swatch{
+  width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,0.5);
+  transition: transform .12s;
+}
+.hl-swatch:hover{ transform:scale(1.15); }
+.hl-swatch[data-c="yellow"]{ background: var(--hl-yellow); }
+.hl-swatch[data-c="green"]{ background: var(--hl-green); }
+.hl-swatch[data-c="blue"]{ background: var(--hl-blue); }
+.hl-swatch[data-c="pink"]{ background: var(--hl-pink); }
+.hl-swatch-erase{
+  width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.08); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center;
+}
+
+/* ============================================================
+   3. MODALS / OVERLAYS
+   ============================================================ */
+.overlay{
+  position:fixed; inset:0; background:rgba(15,10,5,0.55); backdrop-filter:blur(2px);
+  display:none; align-items:center; justify-content:center; z-index:1000; padding:20px;
+}
+.overlay.show{ display:flex; }
+.modal{
+  background:#fff; border-radius:16px; max-width:460px; width:100%;
+  padding:32px 30px 26px; box-shadow:0 30px 70px rgba(0,0,0,0.4);
+  animation: cardIn .35s cubic-bezier(.22,1,.36,1);
+}
+.modal-title{ font-family: var(--font-display); font-weight:700; font-size:21px; color: var(--navy); margin-bottom:10px; }
+.modal-text{ font-size:14px; line-height:1.65; color: var(--ink-soft); margin-bottom:22px; }
+.modal-text b{ color: var(--danger); }
+.modal-actions{ display:flex; gap:10px; }
+.modal-btn{
+  flex:1; padding:12px; border-radius:9px; font-size:13.5px; font-weight:700;
+  letter-spacing:0.5px; transition: all .15s;
+}
+.modal-btn-secondary{ background:#f1ede4; color: var(--ink); }
+.modal-btn-secondary:hover{ background:#e8e2d4; }
+.modal-btn-primary{ background: var(--navy); color: var(--gold); }
+.modal-btn-primary:hover{ background: var(--navy-deep); }
+
+/* Flagged questions panel */
+.flagpanel{
+  background:#fff; border-radius:16px; max-width:560px; width:100%; max-height:80vh;
+  display:flex; flex-direction:column; box-shadow:0 30px 70px rgba(0,0,0,0.4);
+  animation: cardIn .35s cubic-bezier(.22,1,.36,1);
+}
+.flagpanel-head{ padding:22px 26px 16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+.flagpanel-head h3{ font-family: var(--font-display); font-size:19px; color: var(--navy); }
+.flagpanel-close{ font-size:20px; color: var(--ink-soft); width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.flagpanel-close:hover{ background:#f1ede4; }
+.flagpanel-body{ padding:14px 26px 22px; overflow-y:auto; }
+.flagpanel-empty{ text-align:center; padding:40px 0; color: var(--ink-soft); font-size:13.5px; }
+.flagitem{
+  display:flex; justify-content:space-between; align-items:center; padding:12px 14px;
+  border:1px solid var(--line); border-radius:9px; margin-bottom:8px; transition: all .15s;
+}
+.flagitem:hover{ border-color: var(--gold); background:#fdfaf0; }
+.flagitem-left{ display:flex; align-items:center; gap:10px; }
+.flagitem-num{ width:26px; height:26px; border-radius:50%; background: var(--navy); color: var(--gold); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.flagitem-ans{ font-size:12.5px; color: var(--ink-soft); }
+.flagitem-ans.empty{ color: var(--flag); font-style:italic; }
+.flagitem-go{ font-size:11.5px; font-weight:700; color: var(--gold); text-transform:uppercase; letter-spacing:0.5px; }
+
+/* ============================================================
+   4. RESULT SCREEN
+   ============================================================ */
+#screen-result{
+  align-items:center; justify-content:center; overflow-y:auto;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(212,175,55,0.07), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(212,175,55,0.05), transparent 45%),
+    var(--navy-deep);
+  padding:40px 20px;
+}
+.result-wrap{ width:min(560px, 100%); }
+.result-card{
+  background:#fff; border-radius:22px; padding:46px 42px 38px; text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,0.45);
+  animation: cardIn .6s cubic-bezier(.22,1,.36,1);
+}
+.result-check{
+  width:74px; height:74px; border-radius:50%; background: var(--gold);
+  display:flex; align-items:center; justify-content:center; margin:0 auto 22px;
+  box-shadow:0 10px 26px rgba(212,175,55,0.35);
+}
+.result-check svg{ width:32px; height:32px; }
+.result-title{
+  font-family: var(--font-display); font-weight:700; font-size:25px; color: var(--navy);
+  line-height:1.35;
+}
+.result-title .name-hl{ color: var(--gold); }
+.result-sub{
+  font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--ink-soft);
+  font-weight:600; margin:10px 0 28px;
+}
+.result-stats{
+  display:flex; align-items:stretch; justify-content:center; gap:0; margin-bottom:30px;
+}
+.result-stat{ flex:1; padding:0 18px; }
+.result-stat-divider{ width:1px; background: var(--line); }
+.result-stat-num{
+  font-family: var(--font-display); font-weight:700; font-size:36px; color: var(--navy);
+}
+.result-stat-num.gold{ color: var(--gold); }
+.result-stat-label{
+  font-size:11px; letter-spacing:1px; text-transform:uppercase; color: var(--ink-soft);
+  font-weight:600; margin-top:4px;
+}
+.result-cta-row{ display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+.result-cta{
+  padding:14px; border-radius:11px; font-size:14.5px; font-weight:700;
+  letter-spacing:0.3px; transition: all .15s; display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.result-cta-primary{ background: var(--navy); color: var(--gold); }
+.result-cta-primary:hover{ background: var(--navy-deep); transform:translateY(-1px); }
+.result-cta-secondary{ background:#fdfaf0; border:1.5px solid var(--gold-soft); color: var(--navy); }
+.result-cta-secondary:hover{ background:#fbf3da; }
+
+/* ============================================================
+   5. ANSWER SHEET SCREEN (screenshot-friendly grid)
+   ============================================================ */
+#screen-sheet{
+  align-items:flex-start; justify-content:center; overflow-y:auto;
+  background: var(--cream); padding:36px 20px;
+}
+.sheet-wrap{ width:min(980px, 100%); }
+.sheet-card{
+  background:#fff; border-radius:18px; padding:32px 34px; box-shadow:0 20px 50px rgba(0,0,0,0.1);
+  border:1px solid var(--line);
+}
+.sheet-head{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; flex-wrap:wrap; gap:10px; }
+.sheet-title{ font-family: var(--font-display); font-weight:700; font-size:22px; color: var(--navy); }
+.sheet-meta{ font-size:12.5px; color: var(--ink-soft); text-align:right; line-height:1.6; }
+.sheet-warn{
+  background:#fff0e9; border:1.5px solid #f3c4a8; border-left:4px solid var(--flag);
+  border-radius:10px; padding:13px 16px; font-size:13px; line-height:1.6; color:#8a3d22;
+  margin:18px 0 22px; font-weight:600;
+}
+.sheet-grid{
+  display:grid; grid-template-columns: repeat(10, 1fr); gap:8px;
+}
+.sheet-cell{
+  border:1.5px solid var(--line); border-radius:8px; padding:8px 6px; text-align:center;
+}
+.sheet-cell .n{ font-size:10.5px; color: var(--ink-soft); font-weight:700; margin-bottom:3px; }
+.sheet-cell .v{ font-size:13px; font-weight:700; color: var(--navy); word-break:break-word; }
+.sheet-cell .v.empty{ color:#c9c0ad; font-weight:500; font-style:italic; font-size:11px; }
+.sheet-footer{ display:flex; justify-content:center; margin-top:26px; }
+
+/* ============================================================
+   6. REVIEW MODE BANNER
+   ============================================================ */
+.review-banner{
+  display:none; background: var(--navy); color:#fff; padding:11px 22px;
+  align-items:center; justify-content:space-between; flex-shrink:0;
+  font-size:12.5px;
+}
+.review-banner.show{ display:flex; }
+.review-banner b{ color: var(--gold); }
+.review-banner-btn{
+  background: var(--gold); color: var(--navy); padding:8px 16px; border-radius:7px;
+  font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;
+}
+.review-banner-btn:hover{ opacity:0.88; }
+
+/* ============================================================
+   7. LOADING / TOAST
+   ============================================================ */
+.toast{
+  position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+  background: var(--navy); color:#fff; padding:13px 22px; border-radius:10px;
+  font-size:13px; box-shadow:0 12px 30px rgba(0,0,0,0.3); z-index:2000;
+  opacity:0; pointer-events:none; transition: all .3s;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+.spinner{
+  width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff;
+  border-radius:50%; animation: spin .7s linear infinite; display:inline-block; vertical-align:middle; margin-right:8px;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* ============================================================
+   8. RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px){
+  .panel-left, .panel-right{ padding:24px 22px; }
+  .tb-brand-sub, .tb-student{ display:none; } /* ẩn bớt trên màn hẹp */
+}
+@media (max-width: 860px){
+  .split-container{ flex-direction:column; }
+  .resizer{ display:none; }
+  .panel-left, .panel-right{ width:100% !important; height:50%; }
+  .sheet-grid{ grid-template-columns: repeat(5,1fr); }
+  .tb-qmap-wrap{ display:none; } /* ẩn qmap ngang trên mobile, vẫn mở được qua panel flag */
+}
+@media (max-height: 720px){
+  .topbar{ height:44px; }
+  .sb-timer{ font-size:17px; }
+  .sb-btn{ height:28px; font-size:10px; padding:0 9px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 1. LOGIN SCREEN ================= -->
+<div class="screen active" id="screen-login">
+  <div class="login-card">
+    <div class="login-logo">G<span>.</span>EDU</div>
+    <div class="login-sub">IELTS Academic Reading</div>
+    <div class="login-test-name" id="login-test-name">[TÊN BÀI TEST — VD: Reading Test 7]</div>
+    <div class="login-divider"></div>
+
+    <div class="login-field">
+      <label>Họ và tên học sinh</label>
+      <input type="text" id="input-name" placeholder="VIẾT IN HOA" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label>Lớp học</label>
+      <input type="text" id="input-class" placeholder="VIẾT IN HOA" autocomplete="off">
+    </div>
+
+    <div class="login-note" data-locked-id="login-note"><!-- nội dung được khóa, JS sẽ tự bơm vào lúc tải trang --></div>
+
+    <button class="login-btn" id="btn-start">Bắt đầu làm bài</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- ================= 2. EXAM SCREEN ================= -->
+<div class="screen" id="screen-exam">
+  <div class="exam-shell">
+
+    <!-- ---- Top Bar ---- -->
+    <div class="topbar">
+      <div class="tb-brand">
+        <div>
+          <div class="tb-brand-logo">G<span style="color:var(--gold)">.</span>EDU</div>
+          <div class="tb-brand-sub" id="sb-test-name">[TÊN BÀI TEST]</div>
+        </div>
+      </div>
+
+      <div class="tb-student">
+        <b id="sb-student-name">—</b>&nbsp;·&nbsp;Lớp:&nbsp;<span id="sb-student-class">—</span>
+      </div>
+
+      <div class="tb-qmap-wrap">
+        <div class="tb-qmap-label">MAP</div>
+        <div class="qmap" id="qmap"></div>
+        <div class="tb-map-progress" id="sb-map-progress">0/40</div>
+      </div>
+
+      <div class="tb-timer-wrap">
+        <div class="tb-timer-label">Còn lại</div>
+        <div class="sb-timer" id="sb-timer">60:00</div>
+      </div>
+
+      <div class="tb-actions">
+        <button class="sb-btn sb-btn-flag" id="btn-open-flags">🚩 Đánh dấu</button>
+        <button class="sb-btn sb-btn-submit" id="btn-submit">Nộp bài</button>
+      </div>
+    </div>
+
+    <!-- ---- Main ---- -->
+    <main class="exam-main">
+      <div class="review-banner" id="review-banner">
+        <span data-locked-id="review-banner-text"><!-- khóa, JS bơm --></span>
+        <button class="review-banner-btn" id="btn-back-to-result">Quay lại kết quả</button>
+      </div>
+
+      <div class="tabs-bar" id="tabs-bar"><!-- [JS GENERATED: passage tab buttons] --></div>
+
+      <div class="split-container" id="split-container">
+        <div class="panel panel-left" id="panel-passage">
+          <!-- [PLACEHOLDER: PASSAGE CONTENT — AI Studio chèn vào đây cho từng tab/passage] -->
+          <div class="passage-title">[Tiêu đề bài đọc]</div>
+          <div class="passage-meta">Passage 1</div>
+          <div class="passage-body">
+            <p>[Nội dung đoạn văn...]</p>
+          </div>
+        </div>
+
+        <div class="resizer" id="resizer"></div>
+
+        <div class="panel panel-right" id="panel-questions">
+          <!-- [PLACEHOLDER: QUESTION GROUPS — AI Studio chèn .qgroup theo từng passage] -->
+          <div class="qgroup">
+            <div class="qgroup-instructions"><b>Questions 1–5</b><br>[Hướng dẫn câu hỏi...]</div>
+            <!-- mỗi câu hỏi: .qitem có qnum / qtext / input đáp án / qflag-btn -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Floating highlight toolbar -->
+<div class="hl-toolbar" id="hl-toolbar">
+  <div class="hl-swatch" data-c="yellow"></div>
+  <div class="hl-swatch" data-c="green"></div>
+  <div class="hl-swatch" data-c="blue"></div>
+  <div class="hl-swatch" data-c="pink"></div>
+  <div class="hl-swatch-erase" id="hl-erase">✕</div>
+</div>
+
+<!-- ================= MODALS ================= -->
+
+<!-- Submit confirm modal -->
+<div class="overlay" id="overlay-submit">
+  <div class="modal">
+    <div class="modal-title" data-locked-id="submit-modal-title"><!-- khóa, JS bơm --></div>
+    <div class="modal-text">
+      <span data-locked-id="submit-modal-prefix"><!-- khóa --></span> <b id="modal-answered-count">0</b><span data-locked-id="submit-modal-suffix"><!-- khóa --></span>
+      <span id="modal-unanswered-warn"></span><br><br>
+      <span data-locked-id="submit-modal-footer"><!-- khóa --></span>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-secondary" id="btn-cancel-submit">Làm tiếp</button>
+      <button class="modal-btn modal-btn-primary" id="btn-confirm-submit">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<!-- Flagged questions panel -->
+<div class="overlay" id="overlay-flags">
+  <div class="flagpanel">
+    <div class="flagpanel-head">
+      <h3>🚩 Câu đã đánh dấu</h3>
+      <button class="flagpanel-close" id="btn-close-flags">✕</button>
+    </div>
+    <div class="flagpanel-body" id="flagpanel-body">
+      <div class="flagpanel-empty" data-locked-id="flagpanel-empty"><!-- khóa, JS bơm --></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 3. RESULT SCREEN ================= -->
+<div class="screen" id="screen-result">
+  <div class="result-wrap">
+    <div class="result-card">
+      <div class="result-check">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 13l4 4L19 7" stroke="#1a1208" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="result-title">
+        Chúc mừng <span class="name-hl" id="result-name">—</span><br>đã hoàn thành bài thi!
+      </div>
+      <div class="result-sub">G.EDU — <span id="result-test-name">[Tên bài test]</span></div>
+
+      <div class="result-stats">
+        <div class="result-stat">
+          <div class="result-stat-num" id="result-score">0/40</div>
+          <div class="result-stat-label">Số câu đúng</div>
+        </div>
+        <div class="result-stat-divider"></div>
+        <div class="result-stat">
+          <div class="result-stat-num gold" id="result-band">—</div>
+          <div class="result-stat-label">Band Score</div>
+        </div>
+      </div>
+
+      <div class="result-cta-row">
+        <button class="result-cta result-cta-primary" id="btn-go-sheet">📋 Xem Bảng Tổng Hợp Đáp Án</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 4. ANSWER SHEET SCREEN ================= -->
+<div class="screen" id="screen-sheet">
+  <div class="sheet-wrap">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <div class="sheet-title">Answer Sheet</div>
+        <div class="sheet-meta">
+          <span id="sheet-name">—</span> · Lớp <span id="sheet-class">—</span><br>
+          <span id="sheet-test-name">[TÊN BÀI TEST]</span>
+        </div>
+      </div>
+      <div class="sheet-warn" data-locked-id="sheet-warn"><!-- khóa, JS bơm --></div>
+      <div class="sheet-grid" id="sheet-grid"><!-- [JS GENERATED: 40 sheet-cell] --></div>
+      <div class="sheet-footer">
+        <button class="result-cta result-cta-primary" id="btn-go-review">Đã lưu — Xem lại bài làm →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   G.EDU IELTS READING — CORE LOGIC
+   ------------------------------------------------------------
+   AI STUDIO HƯỚNG DẪN CHÈN DATA: tìm các khối đánh dấu
+   "// ===== TODO[AI STUDIO]" bên dưới — đó là toàn bộ chỗ cần
+   nhét nội dung đề + đáp án. Phần còn lại là logic UX/UI dùng
+   chung, không cần đụng vào.
+   ============================================================ */
+
+/* ---------- 0. CONFIG — TODO[AI STUDIO]: điền các giá trị này ---------- */
+const TEST_NAME   = 'vol8_read3';        // TODO: vd 'reading_test7' — dùng để route sheet tab + localStorage prefix
+const TEST_LABEL  = 'Test 3';       // TODO: tên hiển thị, vd 'Reading Test 7'
+const GAS_URL     = 'https://script.google.com/macros/s/AKfycbze-ULqfpnB5IcJxAvg2m7IfSqkoUY4JmoHnjvpuGvxodzmLbhHHlcqxfcnha2aahY/exec';
+const DURATION_MIN = 60;                    // phút làm bài
+const TOTAL_QUESTIONS = 40;
+const LS_PREFIX = TEST_NAME.replace('reading_','rt_') + '_'; // vd rt_testX_ -> tuỳ chỉnh nếu muốn ngắn hơn (rt7_)
+
+document.getElementById('login-test-name').textContent = TEST_LABEL;
+document.getElementById('sb-test-name').textContent = TEST_LABEL;
+document.getElementById('sheet-test-name').textContent = TEST_LABEL;
+
+/* ============================================================
+   ⚠️ KHÓA NỘI DUNG NOTICE / CẢNH BÁO — KHÔNG ĐƯỢC SỬA, KHÔNG ĐƯỢC
+   VIẾT LẠI, KHÔNG ĐƯỢC DIỄN GIẢI LẠI BẰNG AI KHI MERGE DATA.
+   ------------------------------------------------------------
+   AI STUDIO / BẤT KỲ CÔNG CỤ MERGE NÀO: đây là các đoạn văn bản
+   pháp lý/vận hành cố định của G.EDU (cảnh báo nộp bài, lưu ý
+   chụp Answer Sheet, banner review mode...). TUYỆT ĐỐI không
+   được tự ý đổi câu chữ, rút gọn, dịch lại, hay "cải thiện văn
+   phong" các giá trị bên dưới khi xử lý/merge nội dung đề thi.
+   Nếu cần thay đổi nội dung đề thi, chỉ được sửa các biến ở mục
+   "0. CONFIG", "1. PASSAGES & QUESTIONS DATA" và "2. ĐÁP ÁN ĐÚNG"
+   phía trên — KHÔNG đụng vào khối LOCKED_NOTICES này.
+
+   Cơ chế bảo vệ: toàn bộ text bên dưới được JS bơm vào DOM lúc
+   khởi động (không hard-code sẵn trong HTML) + có hàm
+   verifyLockedNotices() kiểm tra lại sau khi DOM sẵn sàng, nếu
+   phát hiện bị ghi đè sai lệch sẽ tự động phục hồi đúng bản gốc.
+   ============================================================ */
+const LOCKED_NOTICES = Object.freeze({
+  'login-note': 'Vui lòng nhập Họ tên và Lớp bằng <b>CHỮ IN HOA</b>. Thông tin chính xác sẽ giúp hệ thống ghi nhận và khôi phục bài làm nếu bạn thoát hoặc tải lại trang.',
+  'review-banner-text': '📖 Đang xem lại bài làm — <b>chế độ chỉ xem, không thể chỉnh sửa</b>',
+  'sheet-warn': '📸 Vui lòng chụp lại Answer Sheet để lưu bài làm — phòng trường hợp thoát trang hoặc đổi thiết bị làm mất kết quả.',
+  'submit-modal-title': 'Xác nhận nộp bài?',
+  'submit-modal-prefix': 'Bạn đã trả lời',
+  'submit-modal-suffix': '/40 câu.',
+  'submit-modal-footer': 'Sau khi nộp, bạn sẽ không thể chỉnh sửa đáp án.',
+  'flagpanel-empty': 'Chưa có câu nào được đánh dấu.'
+});
+
+function applyLockedNotices(){
+  document.querySelectorAll('[data-locked-id]').forEach(el=>{
+    const key = el.getAttribute('data-locked-id');
+    if(LOCKED_NOTICES.hasOwnProperty(key)){
+      el.innerHTML = LOCKED_NOTICES[key];
+    }
+  });
+}
+
+/* Tự kiểm tra & tự chữa lành: chạy lại sau khi toàn bộ app khởi tạo,
+   phòng trường hợp công cụ merge bên ngoài (AI Studio) đã ghi đè
+   trực tiếp innerHTML của các phần tử data-locked-id bằng nội dung
+   khác trước khi/khi nạp trang. */
+let _isFixingLockedNotices = false;
+function verifyLockedNotices(){
+  if(_isFixingLockedNotices) return; // tránh vòng lặp với MutationObserver
+  let fixedCount = 0;
+  document.querySelectorAll('[data-locked-id]').forEach(el=>{
+    const key = el.getAttribute('data-locked-id');
+    const expected = LOCKED_NOTICES[key];
+    if(expected !== undefined && el.innerHTML.trim() !== expected.trim()){
+      _isFixingLockedNotices = true;
+      el.innerHTML = expected;
+      _isFixingLockedNotices = false;
+      fixedCount++;
+    }
+  });
+  if(fixedCount > 0){
+    console.warn('[G.EDU LOCK] Phát hiện ' + fixedCount + ' đoạn notice bị thay đổi sai lệch — đã tự động khôi phục về bản gốc.');
+  }
+}
+
+applyLockedNotices();
+verifyLockedNotices();
+/* Lớp bảo vệ bổ sung: theo dõi DOM thời gian thực, nếu bất kỳ phần tử
+   data-locked-id nào bị thay đổi nội dung sau khi trang đã chạy (vd do
+   script merge bên ngoài chèn lại) thì tự động phục hồi ngay lập tức. */
+const lockedNoticeObserver = new MutationObserver(()=> verifyLockedNotices());
+document.querySelectorAll('[data-locked-id]').forEach(el=>{
+  lockedNoticeObserver.observe(el, { childList:true, characterData:true, subtree:true });
+});
+
+/* ---------- 1. PASSAGES & QUESTIONS DATA — TODO[AI STUDIO] ----------
+   Khai báo toàn bộ nội dung đề tại đây. Cấu trúc mẫu bên dưới.
+   QUESTION_DEFS: mảng mô tả từng câu hỏi để hệ thống tự sinh
+   qmap, sheet, flag, validate — không cần viết tay HTML câu hỏi
+   trong panel-questions (nhưng nếu AI Studio muốn viết tay HTML
+   trực tiếp thay vì dùng renderer, vẫn được — chỉ cần đảm bảo
+   mỗi qitem có id="anchor-{n}", input có atribute data-q="{n}",
+   và nút flag có class qflag-btn data-q="{n}").
+
+   type hỗ trợ: 'text' (fill-in/short answer), 'select' (dropdown,
+   dùng cho matching/letter bank), 'radio' (MCQ chọn 1),
+   'checkbox-pair' (MCQ chọn 2, vd Q19-20 dùng chung 1 group key)
+
+   PASSAGES: mảng 3 phần tử {title, meta, html} cho 3 tab.
+------------------------------------------------------------- */
+const PASSAGES = [
+  {
+    "title": "The History of the Chicken",
+    "meta": "Passage 1",
+    "html": "<p><strong>The story begins 10,000 years ago in a jungle in Asia and ends today in kitchens all over the world</strong></p><p>Chicken is the universal food of our era, crossing cultural boundaries with ease. With its mild taste and uniform texture, chicken presents a blank canvas for the national flavours of almost any cuisine. However, until the introduction of large-scale industrial production in the 20th century, the economic and nutritional contribution of chickens was small. Chickens were considered as domestic birds that were useful to humanity, but unlike other animals such as the horse or the ox, they did little to change the course of history. Nonetheless, the chicken has inspired contributions to culture, art, cuisine, science and religion over the millennia. Chickens were, and still are, a sacred animal in some cultures. The hen is a worldwide symbol of nurturing and fertility. The rooster is a universal sign of masculinity.</p><p>The domesticated chicken has a complicated family tree, stretching back 10,000 years. Recent DNA testing has shown that the chicken's wild ancestor is the red junglefowl. The bird's resemblance to modern chickens is seen in the red feathers on top of its head, the red flesh around its mouth, and its distinctive call in the morning. The females of this breed protect their eggs in the same way modern-day chickens do, and they make the same clucking sounds. In its habitat, which stretches from north-eastern India to the Philippines, the red junglefowl looks on the forest floor for insects, seeds and fruit, and flies up to nest in the trees at night. That's about as much flying as it can manage, a trait that made it relatively easy for humans to capture and domesticate it. But the red junglefowl is not the sole ancestor of the modern chicken. Scientists have identified three closely related species that might have bred with the red junglefowl. Precisely how much genetic material these other birds contributed to the DNA of domesticated chickens is unknown. However, recent research suggests that modern chickens inherited at least one trait, their yellow skin, from the grey junglefowl of southern India.</p><p>Once chickens were domesticated, cultural contacts, trade, migration and territorial conquest resulted in their introduction to different regions around the world over several thousand years. Chickens arrived in Egypt in around 1750 BC, as fighting birds and additions to zoos. Drawings of the birds decorated royal tombs, which contained the treasures that the kings and queens would take to the afterlife. Yet it would be another 100 years before the bird became popular among ordinary Egyptians.</p><p>It was in that era that Egyptians mastered the technique of artificial incubation, which freed hens to lay more eggs. This was not easy. Most chicken eggs will hatch in three weeks, but only if the temperature remains at around 38 degrees Celsius. The eggs must also be turned three to five times a day, and the humidity must remain stable at about 55 percent, otherwise physical deformities can result, or the eggs won't hatch. The Egyptians constructed vast complexes of large rooms, which were essentially ovens, and these were connected to a series of corridors and vents that allowed attendants to regulate the heat from fires. The egg attendants kept their methods a secret from outsiders for centuries.</p><p>Around the Mediterranean, archaeologists have uncovered chicken bones from about 800 BC. Chickens were a delicacy among the Romans, whose culinary innovations included the omelette, and the practice of stuffing birds for cooking. European farmers began developing methods to fatten the birds, such as feeding them bread which had been soaked in wine. But the chicken's status in Europe appears to have diminished with the collapse of Rome. In the period after the fall of the Roman Empire, chicken farms vanished and the birds returned to the size they had been 1,000 years earlier.</p><p>Well into the 20th century chickens, although valued as a source of eggs, played a relatively minor role in diet and the economy. Long after cattle had entered the industrial age of centralized and mechanized large-scale production, chicken production was still a small-scale, local enterprise. The breakthrough that made today's huge bird farms was the inclusion of antibiotics, along with a mixture of different vitamins, in the food chickens ate. This allowed chickens to be raised indoors and be protected from cold temperatures and heavy rain as well as predators. This factory farming represents the chicken's final step in its transformation into a big protein-producing business.</p><p>Factory farms turning out an increasing amount of chicken have resulted in an increasing demand. Modern chickens are cogs in a system designed to convert grain into protein with staggering efficiency. It takes less than 1 kilogram of feed to produce 400 grams of chicken. By comparison, around 3 kilograms of feed are required to produce 400 grams of beef. A day-old chick can be turned into a 2 kilogram bird in six weeks – half the time it took two generations ago.</p><p>Chickens also make wonderful pets, as breeders will tell you. They are as colourful as tropical fish but more affectionate, as cute as guinea pigs and better at catching mice than cats. In the USA, exotic and heritage breeds of chicken are being sold for a considerable source of money as the fashion for keeping chickens in backyards becomes more popular.</p><p>All in all, the globe-spanning chicken is an epic story of evolutionary, agricultural and culinary success, outnumbering human beings on the planet by nearly three to one.</p>"
+  },
+  {
+    "title": "A study of introvert and extrovert characters",
+    "meta": "Passage 2",
+    "html": "<p>We are often labelled as introverts or extroverts, and humans do seem to have biological propensities to behave in certain ways; some of us are naturally more talkative and sociable while others prefer more time alone. But, according to Canadian-born research psychologist Professor Brian Little, our traits are by no means fixed. In his book <em>Me, Myself and Us: The Science of Personality and the Art of Well-Being</em>, Little suggests that we are often able to override our biological make-up through the adoption of what he calls “free traits”, which allow us to behave in a manner which contrasts with our natural selves. According to Little, we adopt these free traits only when we need them, in order to meet the demands of different situations and reach targets and goals that are important to us — our “personal projects”. These projects might be big, such as career ambitions, or small, like cleaning the car, and pursuing them shapes our day-to-day behaviour and our relationships with friends, family and workmates.</p><p>Little recommends that we might usefully think of ourselves as amateur scientists. We are continually exploring and testing the world around us to discover what works and what doesn't. We do things, say things, and then we observe the reactions and unconsciously store the results. We apply the knowledge gained from our “experiments” to the advancement of our personal projects. Sometimes our personal project pursuit requires us to engage in free traits; at other times, we can just be ourselves. Little proposes that the successful pursuit of personal projects which are meaningful, manageable, supported by others and generate positive feelings can greatly impact our happiness and the quality of our lives.</p><p>Professor Little and one of his graduate students, Sanna Balsari-Palsule, have looked into the experiences of employees in a range of organisations. The reason for basing the research on this environment, as Balsari-Palsule explains, is that “in an ideal world, one's job would fit one's traits perfectly, but that's very rarely the case. As so much can hinge on how we behave with others while at work, I wanted to discover what happens when people push the limits of their ability to act out of character. Do employees experience detriments in their well-being or work performance and does this increase their chances of burnout?”</p><p>Their findings suggest that extroverts initially experience advantages over introverts at work, in terms of getting noticed and promoted more rapidly. However, when introvert employees higher up in the organisation act out of character and take on extrovert traits, they have equal performance ratings to those extroverts, and do not report any negative effects of this use of free traits. Balsari-Palsule offers an explanation: introvert employees make frequent use of “restorative resources”. These are spaces designed to allow employees to read quietly or simply relax in order to recover their equilibrium after a strenuous session of acting out of character that would otherwise leave them feeling drained. However, if the same employees were expected to act out of character for more prolonged periods, without the chance to recover, the benefits could quickly turn into costs.</p><p>In the same study, however, extroverts report strikingly different, and much less rewarding, experiences of acting out of character. It appears that more outwardly confident personality types find it extremely hard — and stressful — to rein back their personalities and act as if they were introverted. We found this difference was most common among younger employees. It may be that introverts are generally so used to acting extrovertly in situations outside of the workplace that it becomes a relatively easy force of habit, particularly in Western cultures where extroversion is often highly valued. On the other hand, extrovert employees at the beginning of their careers are much less used to being isolated in an office for long periods of time, so may feel like caged animals, needing to feed off the energy of others in order to thrive,” says Balsari-Palsule.</p><p>In the second stage of research, Balsari-Palsule is looking into the idiosyncrasies of people's work projects and how the work environment plays a vital role in supporting or, in some cases, constraining them. For example, highly competitive environments, which place demands on employees to conform to certain types of behaviour, may leave little time for employees to pursue projects which are important to them on a personal level. This could eventually be detrimental to their well-being. She expects that a closer look at the influences of different factors in the work environment, in conjunction with how people behave, will shed more light on what acting out of character may lead to.</p><p>The implications of Little and Balsari-Palsule's research are numerous and need to be taken into account by businesses. Balsari-Palsule suggests that it would serve companies well not to dismiss the costs of free-trait acting. She points out that compromised psychological and physical well-being can quickly result in more frequent occurrences of absenteeism. She also believes that management should rely less on handing out personality surveys that pigeonhole employees into introvert and extrovert categories. Instead, organisations should adopt policies and build work environments that are supportive of free-trait expression, and also provide the spaces for people to be themselves. Furthermore, making these changes is also likely to lead to increases in productivity in the long run.</p>"
+  },
+  {
+    "title": "Seeing the colour of sounds, hearing the colour of numbers",
+    "meta": "Passage 3",
+    "html": "<p><strong>When the senses mix together</strong></p><p><strong>A</strong> What is the colour of five? What is the sound of blue? To most of us such questions are either meaningless or suitable only for poetry. But for some people these are questions to which very precise answers can be given. Five, for example, for some people is green, while others say the sound of a guitar is like someone blowing on their ankles. People who “see” colour in numbers or letters of the alphabet and “feel” sensation in sound have synesthesia — meaning literally “joined sensation” — an extraordinary condition that causes certain senses to “leak” into one another.</p><p><strong>B</strong> People whose senses behave in this way are called “synesthetes”. Some synesthetes take pleasure in it. “To me it's like other people see the world in black and white,” says one, who sees every letter, number, sound and pain in colour. Others learn to keep it a secret for fear of people laughing at them. But to neurologists investigating the brain it is of great interest. “When scientists study normal perception,” says Daniel Smilek of the University of Waterloo in Ontario, Canada, “there are lots of things we don't question because most of us perceive in the same way. Synesthesia, because it's abnormal, can give us new insights into normal perception.”</p><p><strong>C</strong> Seventeenth-century English philosopher John Locke was the first westerner to describe synesthesia. He wrote about a man who experienced bright red as the sound of the trumpet. Later, the condition excited the imagination of nineteenth-century European painters, such as the non-synesthete Wassily Kandinsky, who believed synesthetes were like good, much-played violins, which vibrate in all their parts and fibres. But it proved impossible to research and people lost interest. Recently, however, advances in brain imaging have sparked renewed interest.</p><p><strong>D</strong> Early claims that the multi-sensory experiences of synesthesia were linked with the hallucinations of mental illness have long been disproved. Until 1993, many researchers dismissed it as another name for a vivid imagination, but then an experiment by Simon Baron-Cohen of Cambridge University in the UK showed that synesthetes who, when tested, had linked particular colours or shapes to letters, gave the same answers in 92 per cent of instances when tested again a week later. Non-synesthetes, given similar examples to imagine, returned the same answers in only 37 per cent of instances.</p><p><strong>E</strong> Although there is some overlap between synesthetes as to what colour is linked to what — 56 per cent see the letter “o” as white — most of the responses are individual. There are 30 possible sensory combinations, but links between sounds and colours are the most common. Women are between two and eight times more likely than men to have the condition.</p><p><strong>F</strong> As yet there is no explanation for any of this, but small pieces of the jigsaw are emerging. A brain scanning experiment by Baron-Cohen in 1995 found that when synesthetes were listening to words, areas of the brain lit up that are normally only active in response to vision and colour. From this comes the notion that we may all have synesthesia at birth, when many parts of the brain are linked, but, as we develop, connections are pruned, so our senses become separated and the synesthetic mechanism is no longer intact. Somehow, synesthetes have kept their synaptic connections intact. It's an idea that has been challenged, however, on the grounds that if you give people certain drugs they will have synesthetic experiences, which suggests the mechanism is intact in adults but repressed.</p><p><strong>G</strong> There are many more unanswered questions about synesthesia. For example, is the synesthete's colour response to a number five triggered by actually seeing the number five written on a page, or does the synesthete “see” the colour just by thinking of the number five? The neurologist Vilyanur Ramachandran came up with a test for synesthesia which seemed to suggest it was the sight of the number that was important. He asked people to look at a page made up of specially drawn twos and fives that were a mirror image of each other. The fives were placed at random on the page but the twos were placed to form shapes such as circles or triangles. To most people the numbers just looked like a jumble without order, but to synesthetes the patterns made by the twos were very obvious as a different colour from the fives. “This shows they were really sensing colour in the numbers they saw,” says Ramachandran. “Ideas don't form these kinds of patterns.”</p><p><strong>H</strong> However, Smilek subsequently came up with evidence that what really matters is the idea of a number rather than the sight of it on a page. He asked a synesthete to do some simple mental arithmetic while looking at different coloured papers. The subject did not write her answers, but only thought of them and said them aloud. Smilek found that when the colour of the paper clashed with the colour of the answer, the subject's response was slower than when the colours were the same. An actual colour, the colour of the paper, could interfere with the colour of a number that existed only in her head, the answer to the mental arithmetic question. “My research suggests that colour experiences coincide with the processing of meaning,” says Smilek. “It's the concept of a number that's coloured.”</p><p><strong>I</strong> So which is it? At present, we don't know, but in the future neurologists may be able to explain what's going on in the brains of people like the novelist Nabokov, who perceived the English “a” as dark brown and the French “e” as black.</p>"
+  }
+];
+
+/* Mỗi nhóm câu hỏi gắn với 1 passage (passageIndex 0/1/2) và có
+   instructionsHtml hiển thị phía trên nhóm. */
+const QUESTION_GROUPS = [
+  {
+    "passageIndex": 0,
+    "instructionsHtml": "<b>Questions 1–7</b><br>Choose <b>TRUE</b> if the statement agrees with the information given in the text, choose <b>FALSE</b> if the statement contradicts the information, or choose <b>NOT GIVEN</b> if there is no information on this.",
+    "questions": [
+      {
+        "n": 1,
+        "type": "radio",
+        "text": "Chicken is globally popular because it can be used for different styles of cooking.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "type": "radio",
+        "text": "Chickens have poor capacity for flight compared to Junglefowl.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "type": "radio",
+        "text": "Scientists believe that the domestic chicken has more than one ancestor.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "type": "radio",
+        "text": "A modern chicken has the same skin colour as the grey junglefowl.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "type": "radio",
+        "text": "After the Roman Empire ended, chicken consumption in Europe declined.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "type": "radio",
+        "text": "Some people criticise the methods involved in factory farming chickens.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 7,
+        "type": "radio",
+        "text": "In the USA, fewer people are keeping expensive breeds of chicken at home.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "passageIndex": 0,
+    "type": "cloze-group",
+    "instructionsHtml": "<b>Questions 8–13</b><br>Complete the notes below. Write <b>ONE WORD ONLY</b> from the passage for each answer.",
+    "title": "The domestication and farming of chickens",
+    "items": [
+      {
+        "subheading": "Egypt"
+      },
+      {
+        "n": 8,
+        "before": "In 1750 BC the first chickens were seen in Egyptian",
+        "after": "and used in fights."
+      },
+      {
+        "n": 9,
+        "before": "Pictures of chickens were used on the",
+        "after": "of kings and queens."
+      },
+      {
+        "n": 10,
+        "before": "Egyptians developed a method of egg",
+        "after": "that did not involve hens."
+      },
+      {
+        "n": 11,
+        "before": "For eggs to hatch, heat and",
+        "after": "levels had to stay the same."
+      },
+      {
+        "n": 12,
+        "before": "The eggs were hatched in rooms that functioned as",
+        "after": "."
+      },
+      {
+        "subheading": "Romans"
+      },
+      {
+        "text": "Farmers gave chickens a mixture of bread and wine to make them bigger."
+      },
+      {
+        "subheading": "20th-century farming"
+      },
+      {
+        "text": "Farmers started adding antibiotics and vitamins to chicken feed."
+      },
+      {
+        "n": 13,
+        "before": "Chickens were kept inside, safe from bad weather and",
+        "after": "."
+      }
+    ],
+    "questions": [
+      {
+        "n": 8
+      },
+      {
+        "n": 9
+      },
+      {
+        "n": 10
+      },
+      {
+        "n": 11
+      },
+      {
+        "n": 12
+      },
+      {
+        "n": 13
+      }
+    ]
+  },
+  {
+    "passageIndex": 1,
+    "instructionsHtml": "<b>Questions 14–20</b><br>Reading Passage 2 has seven paragraphs. Choose the correct heading for each paragraph from the list of headings below. Choose the correct number, <b>i–viii</b>, in boxes 14–20.<br><br><b>List of Headings</b><br>i &nbsp; How company culture can have a negative impact<br>ii &nbsp; Recommendations for employers<br>iii &nbsp; The pressure of restraining an outgoing nature<br>iv &nbsp; Why researchers decided to focus on the workplace<br>v &nbsp; How does personality influence your choice of career?<br>vi &nbsp; Examples of various contexts in which we might need to act out of character<br>vii &nbsp; How workplace facilities aid the success of one personality type<br>viii &nbsp; Learning by trial and error",
+    "questions": [
+      {
+        "n": 14,
+        "type": "select",
+        "text": "Paragraph 1",
+        "options": [
+          {
+            "key": "i",
+            "label": "How company culture can have a negative impact"
+          },
+          {
+            "key": "ii",
+            "label": "Recommendations for employers"
+          },
+          {
+            "key": "iii",
+            "label": "The pressure of restraining an outgoing nature"
+          },
+          {
+            "key": "iv",
+            "label": "Why researchers decided to focus on the workplace"
+          },
+          {
+            "key": "v",
+            "label": "How does personality influence your choice of career?"
+          },
+          {
+            "key": "vi",
+            "label": "Examples of various contexts in which we might need to act out of character"
+          },
+          {
+            "key": "vii",
+            "label": "How workplace facilities aid the success of one personality type"
+          },
+          {
+            "key": "viii",
+            "label": "Learning by trial and error"
+          }
+        ]
+      },
+      {
+        "n": 15,
+        "type": "select",
+        "text": "Paragraph 2",
+        "options": [
+          {
+            "key": "i",
+            "label": "How company culture can have a negative impact"
+          },
+          {
+            "key": "ii",
+            "label": "Recommendations for employers"
+          },
+          {
+            "key": "iii",
+            "label": "The pressure of restraining an outgoing nature"
+          },
+          {
+            "key": "iv",
+            "label": "Why researchers decided to focus on the workplace"
+          },
+          {
+            "key": "v",
+            "label": "How does personality influence your choice of career?"
+          },
+          {
+            "key": "vi",
+            "label": "Examples of various contexts in which we might need to act out of character"
+          },
+          {
+            "key": "vii",
+            "label": "How workplace facilities aid the success of one personality type"
+          },
+          {
+            "key": "viii",
+            "label": "Learning by trial and error"
+          }
+        ]
+      },
+      {
+        "n": 16,
+        "type": "select",
+        "text": "Paragraph 3",
+        "options": [
+          {
+            "key": "i",
+            "label": "How company culture can have a negative impact"
+          },
+          {
+            "key": "ii",
+            "label": "Recommendations for employers"
+          },
+          {
+            "key": "iii",
+            "label": "The pressure of restraining an outgoing nature"
+          },
+          {
+            "key": "iv",
+            "label": "Why researchers decided to focus on the workplace"
+          },
+          {
+            "key": "v",
+            "label": "How does personality influence your choice of career?"
+          },
+          {
+            "key": "vi",
+            "label": "Examples of various contexts in which we might need to act out of character"
+          },
+          {
+            "key": "vii",
+            "label": "How workplace facilities aid the success of one personality type"
+          },
+          {
+            "key": "viii",
+            "label": "Learning by trial and error"
+          }
+        ]
+      },
+      {
+        "n": 17,
+        "type": "select",
+        "text": "Paragraph 4",
+        "options": [
+          {
+            "key": "i",
+            "label": "How company culture can have a negative impact"
+          },
+          {
+            "key": "ii",
+            "label": "Recommendations for employers"
+          },
+          {
+            "key": "iii",
+            "label": "The pressure of restraining an outgoing nature"
+          },
+          {
+            "key": "iv",
+            "label": "Why researchers decided to focus on the workplace"
+          },
+          {
+            "key": "v",
+            "label": "How does personality influence your choice of career?"
+          },
+          {
+            "key": "vi",
+            "label": "Examples of various contexts in which we might need to act out of character"
+          },
+          {
+            "key": "vii",
+            "label": "How workplace facilities aid the success of one personality type"
+          },
+          {
+            "key": "viii",
+            "label": "Learning by trial and error"
+          }
+        ]
+      },
+      {
+        "n": 18,
+        "type": "select",
+        "text": "Paragraph 5",
+        "options": [
+          {
+            "key": "i",
+            "label": "How company culture can have a negative impact"
+          },
+          {
+            "key": "ii",
+            "label": "Recommendations for employers"
+          },
+          {
+            "key": "iii",
+            "label": "The pressure of restraining an outgoing nature"
+          },
+          {
+            "key": "iv",
+            "label": "Why researchers decided to focus on the workplace"
+          },
+          {
+            "key": "v",
+            "label": "How does personality influence your choice of career?"
+          },
+          {
+            "key": "vi",
+            "label": "Examples of various contexts in which we might need to act out of character"
+          },
+          {
+            "key": "vii",
+            "label": "How workplace facilities aid the success of one personality type"
+          },
+          {
+            "key": "viii",
+            "label": "Learning by trial and error"
+          }
+        ]
+      },
+      {
+        "n": 19,
+        "type": "select",
+        "text": "Paragraph 6",
+        "options": [
+          {
+            "key": "i",
+            "label": "How company culture can have a negative impact"
+          },
+          {
+            "key": "ii",
+            "label": "Recommendations for employers"
+          },
+          {
+            "key": "iii",
+            "label": "The pressure of restraining an outgoing nature"
+          },
+          {
+            "key": "iv",
+            "label": "Why researchers decided to focus on the workplace"
+          },
+          {
+            "key": "v",
+            "label": "How does personality influence your choice of career?"
+          },
+          {
+            "key": "vi",
+            "label": "Examples of various contexts in which we might need to act out of character"
+          },
+          {
+            "key": "vii",
+            "label": "How workplace facilities aid the success of one personality type"
+          },
+          {
+            "key": "viii",
+            "label": "Learning by trial and error"
+          }
+        ]
+      },
+      {
+        "n": 20,
+        "type": "select",
+        "text": "Paragraph 7",
+        "options": [
+          {
+            "key": "i",
+            "label": "How company culture can have a negative impact"
+          },
+          {
+            "key": "ii",
+            "label": "Recommendations for employers"
+          },
+          {
+            "key": "iii",
+            "label": "The pressure of restraining an outgoing nature"
+          },
+          {
+            "key": "iv",
+            "label": "Why researchers decided to focus on the workplace"
+          },
+          {
+            "key": "v",
+            "label": "How does personality influence your choice of career?"
+          },
+          {
+            "key": "vi",
+            "label": "Examples of various contexts in which we might need to act out of character"
+          },
+          {
+            "key": "vii",
+            "label": "How workplace facilities aid the success of one personality type"
+          },
+          {
+            "key": "viii",
+            "label": "Learning by trial and error"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "passageIndex": 1,
+    "instructionsHtml": "<b>Questions 21–22</b><br>Below are some statements about the possible characteristics of free traits. Which <b>TWO</b> are made by Professor Brian Little in the first paragraph?",
+    "questions": [
+      {
+        "n": 21,
+        "type": "checkbox-pair",
+        "pairKey": "21-22",
+        "text": "Choose TWO answers (Questions 21 & 22).",
+        "options": [
+          {
+            "key": "A",
+            "label": "They can affect the degree to which people are content with what they have."
+          },
+          {
+            "key": "B",
+            "label": "They are not used by people all the time."
+          },
+          {
+            "key": "C",
+            "label": "They influence people's choice of profession."
+          },
+          {
+            "key": "D",
+            "label": "They are useful in the pursuit of objectives assigned by others."
+          },
+          {
+            "key": "E",
+            "label": "They enable people to act in ways which are not typical for them."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "passageIndex": 1,
+    "type": "cloze-group",
+    "instructionsHtml": "<b>Questions 23–26</b><br>Complete the sentences below.<br>Write <b>ONE WORD ONLY</b> from the passage for each answer.",
+    "items": [
+      {
+        "n": 23,
+        "before": "In the second stage of her research, Balsari-Palsule will explore her theory that very",
+        "after": "workplaces prevent employees from completing projects of personal importance."
+      },
+      {
+        "n": 24,
+        "before": "The research done by Little and Balsari-Palsule has many",
+        "after": "for businesses."
+      },
+      {
+        "n": 25,
+        "before": "Balsari-Palsule thinks that managers depend too much on",
+        "after": "aimed at determining personality types."
+      },
+      {
+        "n": 26,
+        "before": "Balsari-Palsule thinks that relieving the stress caused by free-trait acting could boost a company's",
+        "after": "over time."
+      }
+    ],
+    "questions": [
+      { "n": 23 },
+      { "n": 24 },
+      { "n": 25 },
+      { "n": 26 }
+    ]
+  },
+  {
+    "passageIndex": 2,
+    "instructionsHtml": "<b>Questions 27–30</b><br>Look at the following statements and the list of people below. Match each finding with the correct academic, <b>A, B, C or D</b>.<br><br><b>List of People</b><br>A &nbsp; Daniel Smilek<br>B &nbsp; John Locke<br>C &nbsp; Simon Baron-Cohen<br>D &nbsp; Vilyanur Ramachandran",
+    "questions": [
+      {
+        "n": 27,
+        "type": "select",
+        "text": "For synesthetes, hearing the names of things affects the brain in the same way that looking at things does.",
+        "options": [
+          {
+            "key": "A",
+            "label": "Daniel Smilek"
+          },
+          {
+            "key": "B",
+            "label": "John Locke"
+          },
+          {
+            "key": "C",
+            "label": "Simon Baron-Cohen"
+          },
+          {
+            "key": "D",
+            "label": "Vilyanur Ramachandran"
+          }
+        ]
+      },
+      {
+        "n": 28,
+        "type": "select",
+        "text": "Synesthetes are consistent in their association of a certain colour with a certain written symbol.",
+        "options": [
+          {
+            "key": "A",
+            "label": "Daniel Smilek"
+          },
+          {
+            "key": "B",
+            "label": "John Locke"
+          },
+          {
+            "key": "C",
+            "label": "Simon Baron-Cohen"
+          },
+          {
+            "key": "D",
+            "label": "Vilyanur Ramachandran"
+          }
+        ]
+      },
+      {
+        "n": 29,
+        "type": "select",
+        "text": "One synesthete heard a particular musical instrument when he saw a certain colour.",
+        "options": [
+          {
+            "key": "A",
+            "label": "Daniel Smilek"
+          },
+          {
+            "key": "B",
+            "label": "John Locke"
+          },
+          {
+            "key": "C",
+            "label": "Simon Baron-Cohen"
+          },
+          {
+            "key": "D",
+            "label": "Vilyanur Ramachandran"
+          }
+        ]
+      },
+      {
+        "n": 30,
+        "type": "select",
+        "text": "Because synesthetes experience things differently to other people, studying synesthesia can give fresh perspectives on how the senses usually work.",
+        "options": [
+          {
+            "key": "A",
+            "label": "Daniel Smilek"
+          },
+          {
+            "key": "B",
+            "label": "John Locke"
+          },
+          {
+            "key": "C",
+            "label": "Simon Baron-Cohen"
+          },
+          {
+            "key": "D",
+            "label": "Vilyanur Ramachandran"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "passageIndex": 2,
+    "instructionsHtml": "<b>Questions 31–35</b><br>Reading Passage 3 has nine paragraphs, <b>A–I</b>. Which paragraph contains the following information?",
+    "questions": [
+      {
+        "n": 31,
+        "type": "select",
+        "text": "an investigation into synesthesia using modern medical technology",
+        "options": [
+          {
+            "key": "A",
+            "label": "A"
+          },
+          {
+            "key": "B",
+            "label": "B"
+          },
+          {
+            "key": "C",
+            "label": "C"
+          },
+          {
+            "key": "D",
+            "label": "D"
+          },
+          {
+            "key": "E",
+            "label": "E"
+          },
+          {
+            "key": "F",
+            "label": "F"
+          },
+          {
+            "key": "G",
+            "label": "G"
+          },
+          {
+            "key": "H",
+            "label": "H"
+          },
+          {
+            "key": "I",
+            "label": "I"
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "type": "select",
+        "text": "a mention of a writer who was a synesthete",
+        "options": [
+          {
+            "key": "A",
+            "label": "A"
+          },
+          {
+            "key": "B",
+            "label": "B"
+          },
+          {
+            "key": "C",
+            "label": "C"
+          },
+          {
+            "key": "D",
+            "label": "D"
+          },
+          {
+            "key": "E",
+            "label": "E"
+          },
+          {
+            "key": "F",
+            "label": "F"
+          },
+          {
+            "key": "G",
+            "label": "G"
+          },
+          {
+            "key": "H",
+            "label": "H"
+          },
+          {
+            "key": "I",
+            "label": "I"
+          }
+        ]
+      },
+      {
+        "n": 33,
+        "type": "select",
+        "text": "a definition of synesthesia",
+        "options": [
+          {
+            "key": "A",
+            "label": "A"
+          },
+          {
+            "key": "B",
+            "label": "B"
+          },
+          {
+            "key": "C",
+            "label": "C"
+          },
+          {
+            "key": "D",
+            "label": "D"
+          },
+          {
+            "key": "E",
+            "label": "E"
+          },
+          {
+            "key": "F",
+            "label": "F"
+          },
+          {
+            "key": "G",
+            "label": "G"
+          },
+          {
+            "key": "H",
+            "label": "H"
+          },
+          {
+            "key": "I",
+            "label": "I"
+          }
+        ]
+      },
+      {
+        "n": 34,
+        "type": "select",
+        "text": "two different explanations of why synesthesia is uncommon in adults",
+        "options": [
+          {
+            "key": "A",
+            "label": "A"
+          },
+          {
+            "key": "B",
+            "label": "B"
+          },
+          {
+            "key": "C",
+            "label": "C"
+          },
+          {
+            "key": "D",
+            "label": "D"
+          },
+          {
+            "key": "E",
+            "label": "E"
+          },
+          {
+            "key": "F",
+            "label": "F"
+          },
+          {
+            "key": "G",
+            "label": "G"
+          },
+          {
+            "key": "H",
+            "label": "H"
+          },
+          {
+            "key": "I",
+            "label": "I"
+          }
+        ]
+      },
+      {
+        "n": 35,
+        "type": "select",
+        "text": "a reason why some synesthetes do not tell people about their experiences",
+        "options": [
+          {
+            "key": "A",
+            "label": "A"
+          },
+          {
+            "key": "B",
+            "label": "B"
+          },
+          {
+            "key": "C",
+            "label": "C"
+          },
+          {
+            "key": "D",
+            "label": "D"
+          },
+          {
+            "key": "E",
+            "label": "E"
+          },
+          {
+            "key": "F",
+            "label": "F"
+          },
+          {
+            "key": "G",
+            "label": "G"
+          },
+          {
+            "key": "H",
+            "label": "H"
+          },
+          {
+            "key": "I",
+            "label": "I"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "passageIndex": 2,
+    "instructionsHtml": "<b>Questions 36–40</b><br>Choose <b>TRUE</b> if the statement agrees with the information given in the text, choose <b>FALSE</b> if the statement contradicts the information, or choose <b>NOT GIVEN</b> if there is no information on this.",
+    "questions": [
+      {
+        "n": 36,
+        "type": "radio",
+        "text": "The painter Kandinsky admired synesthetes.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 37,
+        "type": "radio",
+        "text": "It is no longer believed that synesthesia is associated with mental illness.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 38,
+        "type": "radio",
+        "text": "Equal numbers of men and women have synesthesia.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 39,
+        "type": "radio",
+        "text": "Synesthetes have greater powers of logic than people with normal perception.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      },
+      {
+        "n": 40,
+        "type": "radio",
+        "text": "It is possible that we are all born with synesthesia.",
+        "options": [
+          {
+            "key": "TRUE",
+            "label": "TRUE"
+          },
+          {
+            "key": "FALSE",
+            "label": "FALSE"
+          },
+          {
+            "key": "NOT GIVEN",
+            "label": "NOT GIVEN"
+          }
+        ]
+      }
+    ]
+  }
+];
+
+/* ---------- 2. ĐÁP ÁN ĐÚNG — TODO[AI STUDIO] ----------
+   key: số câu (string) -> đáp án đúng (string, lowercase trim sẽ
+   được so khi chấm). Với câu pair (vd 19-20): để 2 key riêng "19"
+   và "20", mỗi key là 1 trong 2 đáp án đúng của cặp đó. */
+const CORRECT_ANSWERS = {
+  "1": "TRUE",
+  "2": "NOT GIVEN",
+  "3": "TRUE",
+  "4": "TRUE",
+  "5": "TRUE",
+  "6": "NOT GIVEN",
+  "7": "FALSE",
+  "8": "zoos",
+  "9": "tombs",
+  "10": "incubation",
+  "11": "humidity",
+  "12": "ovens",
+  "13": "predators",
+  "14": "vi",
+  "15": "viii",
+  "16": "iv",
+  "17": "vii",
+  "18": "iii",
+  "19": "i",
+  "20": "ii",
+  "21": "B",
+  "22": "E",
+  "23": "competitive",
+  "24": "implications",
+  "25": "surveys",
+  "26": "productivity",
+  "27": "C",
+  "28": "C",
+  "29": "B",
+  "30": "A",
+  "31": "F",
+  "32": "I",
+  "33": "A",
+  "34": "F",
+  "35": "B",
+  "36": "TRUE",
+  "37": "TRUE",
+  "38": "FALSE",
+  "39": "NOT GIVEN",
+  "40": "TRUE"
+};
+
+/* ============================================================
+   3. RENDER ENGINE (dùng chung — không cần sửa)
+   ============================================================ */
+let currentTab = 0;
+let answers = {};       // { "1": "value", "19": "A", ... }
+let flags = {};         // { "1": true }
+let remainingSeconds = DURATION_MIN * 60;
+let timerInterval = null;
+let studentInfo = { name:'', class:'' };
+let isSubmitted = false;
+let isReviewMode = false;
+let lastPayload = null; // lưu payload đã nộp để khôi phục màn result/sheet khi reload
+
+function renderTabs(){
+  const bar = document.getElementById('tabs-bar');
+  bar.innerHTML = '';
+  PASSAGES.forEach((p, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (i===currentTab ? ' active' : '');
+    btn.textContent = 'Passage ' + (i+1);
+    btn.addEventListener('click', ()=> switchTab(i));
+    bar.appendChild(btn);
+  });
+}
+
+// Cache innerHTML của passage (bao gồm <mark> highlight) theo từng tab.
+// Được cập nhật mỗi lần rời tab, để khi quay lại không mất highlight.
+const passageHtmlCache = {};
+
+function switchTab(i){
+  // Lưu lại innerHTML hiện tại của passage đang xem (có cả mark) trước khi rời
+  const currentPanel = document.getElementById('panel-passage');
+  if(currentPanel && currentPanel.querySelector('.passage-body')){
+    passageHtmlCache[currentTab] = currentPanel.innerHTML;
+  }
+  currentTab = i;
+  renderTabs();
+  renderPassage();
+  renderQuestions();
+  renderQMap();
+  initCopyProtection();
+}
+
+function renderPassage(){
+  const p = PASSAGES[currentTab];
+  const panel = document.getElementById('panel-passage');
+
+  if(passageHtmlCache[currentTab]){
+    panel.innerHTML = passageHtmlCache[currentTab];
+    // Khôi phục event listeners cho inline input sau khi restore cache
+    panel.querySelectorAll('.cloze-input[data-q]').forEach(inp=>{
+      const n = inp.dataset.q;
+      inp.disabled = isReviewMode;
+      inp.addEventListener('input', ()=>{
+        setAnswer(n, inp.value.trim());
+        inp.closest('.cloze-inline')?.classList.toggle('answered', !!inp.value.trim());
+      });
+    });
+    return;
+  }
+
+  // Thay token {{n}} trong passage.html thành ô input inline.
+  // AI Studio đặt {{8}}, {{9}}... đúng vị trí blank trong đoạn văn.
+  const processedHtml = (p.html || '').replace(/\{\{(\d+)\}\}/g, (_, n)=>{
+    const val = answers[n] ? escapeAttr(answers[n]) : '';
+    const answered = answers[n] ? ' answered' : '';
+    return `<span class="cloze-inline${answered}" data-qwrap="${n}" id="anchor-${n}">` +
+             `<span class="cloze-qnum">(${n})</span>` +
+             `<input type="text" class="cloze-input" data-q="${n}" ` +
+                    `value="${val}" placeholder="..." autocomplete="off">` +
+           `</span>`;
+  });
+
+  panel.innerHTML = `
+    <div class="passage-title">${p.title}</div>
+    <div class="passage-meta">${p.meta}</div>
+    <div class="passage-body">${processedHtml}</div>
+  `;
+
+  // Gắn event listeners
+  panel.querySelectorAll('.cloze-input[data-q]').forEach(inp=>{
+    const n = inp.dataset.q;
+    inp.disabled = isReviewMode;
+    inp.addEventListener('input', ()=>{
+      setAnswer(n, inp.value.trim());
+      inp.closest('.cloze-inline')?.classList.toggle('answered', !!inp.value.trim());
+    });
+  });
+}
+
+function escapeAttr(str){
+  return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function renderQuestions(){
+  const panel = document.getElementById('panel-questions');
+  panel.innerHTML = '';
+  const groups = QUESTION_GROUPS.filter(g => g.passageIndex === currentTab);
+
+  groups.forEach(group=>{
+    // ── Dạng cloze-group: render toàn bộ nhóm thành 1 block inline ──
+    if(group.type === 'cloze-group'){
+      panel.appendChild(renderClozeGroup(group));
+      return;
+    }
+    if(group.type === 'summary-completion'){
+      panel.appendChild(renderSummaryCompletion(group));
+      return;
+    }
+    // ── Dạng thông thường ──
+    const gEl = document.createElement('div');
+    gEl.className = 'qgroup';
+    const instr = document.createElement('div');
+    instr.className = 'qgroup-instructions';
+    instr.innerHTML = group.instructionsHtml;
+    gEl.appendChild(instr);
+
+    group.questions.forEach(q=>{
+      gEl.appendChild(renderQuestionItem(q));
+    });
+    panel.appendChild(gEl);
+  });
+}
+
+function renderClozeGroup(group){
+  const wrapper = document.createElement('div');
+  wrapper.className = 'qgroup';
+
+  if(group.instructionsHtml){
+    const instr = document.createElement('div');
+    instr.className = 'qgroup-instructions';
+    instr.innerHTML = group.instructionsHtml;
+    wrapper.appendChild(instr);
+  }
+
+  const block = document.createElement('div');
+  block.className = 'cloze-block';
+
+  if(group.title){
+    const title = document.createElement('div');
+    title.className = 'cloze-title';
+    title.textContent = group.title;
+    block.appendChild(title);
+  }
+
+  // currentUl: ul đang được append vào — mỗi lần gặp subheading tạo ul mới
+  let currentUl = document.createElement('ul');
+  currentUl.className = 'cloze-bullets';
+
+  const flushUl = ()=>{
+    if(currentUl.children.length > 0){
+      block.appendChild(currentUl);
+      currentUl = document.createElement('ul');
+      currentUl.className = 'cloze-bullets';
+    }
+  };
+
+  (group.items || []).forEach(item=>{
+
+    if(item.subheading){
+      flushUl();
+      const sh = document.createElement('div');
+      sh.className = 'cloze-subheading';
+      sh.textContent = item.subheading;
+      block.appendChild(sh);
+      return;
+    }
+
+    const li = document.createElement('li');
+
+    if(item.text && item.n === undefined){
+      li.className = 'cloze-bullet';
+      li.textContent = item.text;
+      currentUl.appendChild(li);
+      return;
+    }
+
+    li.className = 'cloze-bullet';
+    li.id = 'anchor-' + item.n;
+    li.style.scrollMarginTop = '24px';
+
+    if(item.before) li.appendChild(document.createTextNode(item.before + ' '));
+
+    const inlineWrap = document.createElement('span');
+    inlineWrap.className = 'cloze-inline' + (answers[item.n] ? ' answered' : '');
+
+    const qnum = document.createElement('span');
+    qnum.className = 'cloze-qnum';
+    qnum.textContent = '(' + item.n + ')';
+
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'cloze-input' + (item.wide ? ' wide' : '');
+    inp.placeholder = 'trả lời...';
+    inp.value = answers[item.n] || '';
+    inp.disabled = isReviewMode;
+    inp.addEventListener('input', ()=>{
+      setAnswer(item.n, inp.value.trim());
+      inlineWrap.classList.toggle('answered', !!inp.value.trim());
+    });
+
+    inlineWrap.appendChild(qnum);
+    inlineWrap.appendChild(inp);
+    li.appendChild(inlineWrap);
+
+    if(item.after) li.appendChild(document.createTextNode(' ' + item.after));
+
+    if(!isReviewMode){
+      const flagBtn = document.createElement('button');
+      flagBtn.className = 'qflag-btn' + (flags[item.n] ? ' on' : '');
+      flagBtn.dataset.q = item.n;
+      flagBtn.textContent = '🚩';
+      flagBtn.style.cssText = 'margin-left:6px; vertical-align:middle;';
+      flagBtn.addEventListener('click', ()=>{
+        toggleFlag(item.n);
+        flagBtn.classList.toggle('on', !!flags[item.n]);
+        const anyFlagged = (group.items||[]).filter(i=>i.n).some(i=>flags[i.n]);
+        block.classList.toggle('has-flag', anyFlagged);
+      });
+      li.appendChild(flagBtn);
+    }
+
+    currentUl.appendChild(li);
+  });
+
+  flushUl();
+  wrapper.appendChild(block);
+  return wrapper;
+}
+
+
+/* ── Summary-completion renderer ──
+   Cấu trúc group:
+   {
+     type: 'summary-completion',
+     passageIndex: 2,
+     instructionsHtml: '<b>Questions 36–40</b><br>Complete the summary using the list of words, <b>A–J</b>, below.',
+     wordbank: [
+       { key:'A', label:'fixed date' }, { key:'B', label:'random collection' }, ...
+     ],
+     summaryTitle: 'The archaeological evidence from Patagonia',  // optional italic title
+     summaryHtml: 'Building remains ... found in {{36}} ........... at the ...',
+     // dùng {{n}} trong summaryHtml để đánh dấu vị trí blank — hiển thị dạng (36)
+     questions: [
+       // mỗi câu render 1 card dropdown chọn từ wordbank
+       { n:36, type:'select', text:'Blank (36) – see summary above' },
+       { n:37, type:'select', text:'Blank (37) – see summary above' },
+       ...
+     ]
+   }
+   Tất cả options của select sẽ tự lấy từ wordbank của group.
+*/
+function renderSummaryCompletion(group){
+  const wrapper = document.createElement('div');
+  wrapper.className = 'qgroup';
+
+  // Instruction bar
+  if(group.instructionsHtml){
+    const instr = document.createElement('div');
+    instr.className = 'qgroup-instructions';
+    instr.innerHTML = group.instructionsHtml;
+    wrapper.appendChild(instr);
+  }
+
+  // Word bank
+  if(group.wordbank && group.wordbank.length){
+    const wb = document.createElement('div');
+    wb.className = 'wordbank';
+    group.wordbank.forEach(w=>{
+      const entry = document.createElement('span');
+      entry.className = 'wordbank-entry';
+      entry.innerHTML = `<b>${w.key}</b>${w.label}`;
+      wb.appendChild(entry);
+    });
+    wrapper.appendChild(wb);
+  }
+
+  // Summary text block với blank inline
+  if(group.summaryHtml){
+    const block = document.createElement('div');
+    block.className = 'summary-block';
+
+    if(group.summaryTitle){
+      block.innerHTML = `<div style="font-style:italic;font-weight:600;margin-bottom:8px;color:var(--navy)">${group.summaryTitle}</div>`;
+    }
+
+    const processedSummary = (group.summaryHtml).replace(/\{\{(\d+)\}\}/g, (_, n)=>{
+      const chosen = answers[n] ? ` <span style="color:var(--navy)">${escapeHtml(answers[n])}</span>` : '';
+      return `<span class="summary-blank" id="anchor-${n}">(${n})${chosen}</span>`;
+    });
+
+    const textDiv = document.createElement('div');
+    textDiv.innerHTML = processedSummary;
+    block.appendChild(textDiv);
+    wrapper.appendChild(block);
+  }
+
+  // Question cards — dropdown chọn từ wordbank
+  const wbOptions = (group.wordbank || []).map(w=>({ key: w.key, label: w.label }));
+  (group.questions || []).forEach(q=>{
+    const qWithOptions = Object.assign({}, q, { type:'select', options: wbOptions });
+    wrapper.appendChild(renderQuestionItem(qWithOptions));
+  });
+
+  return wrapper;
+}
+
+function renderQuestionItem(q){
+  const item = document.createElement('div');
+  item.className = 'qitem';
+  item.id = 'anchor-' + q.n;
+
+  const num = document.createElement('div');
+  num.className = 'qnum';
+  num.textContent = q.n;
+
+  const body = document.createElement('div');
+  body.className = 'qbody';
+
+  const textEl = document.createElement('div');
+  textEl.className = 'qtext';
+  textEl.textContent = q.n + '. ' + q.text;
+  body.appendChild(textEl);
+
+  body.appendChild(renderAnswerInput(q));
+
+  const flagBtn = document.createElement('button');
+  flagBtn.className = 'qflag-btn';
+  flagBtn.dataset.q = q.n;
+  flagBtn.textContent = '🚩';
+  flagBtn.addEventListener('click', ()=> toggleFlag(q.n));
+
+  item.appendChild(num);
+  item.appendChild(body);
+  item.appendChild(flagBtn);
+
+  refreshQItemState(item, q.n);
+  return item;
+}
+
+function renderAnswerInput(q){
+  if(q.type === 'text'){
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'ans-text';
+    inp.dataset.q = q.n;
+    inp.placeholder = 'Câu trả lời...';
+    inp.value = answers[q.n] || '';
+    inp.disabled = isReviewMode;
+    inp.addEventListener('input', ()=> setAnswer(q.n, inp.value.trim()));
+    return inp;
+  }
+  if(q.type === 'select'){
+    const sel = document.createElement('select');
+    sel.className = 'ans-select';
+    sel.dataset.q = q.n;
+    sel.disabled = isReviewMode;
+    const blank = document.createElement('option');
+    blank.value = ''; blank.textContent = '—';
+    sel.appendChild(blank);
+    (q.options||[]).forEach(o=>{
+      const opt = document.createElement('option');
+      opt.value = o.key; opt.textContent = (o.label && o.label !== o.key) ? o.key + ' — ' + o.label : o.key;
+      sel.appendChild(opt);
+    });
+    sel.value = answers[q.n] || '';
+    sel.addEventListener('change', ()=> setAnswer(q.n, sel.value));
+    return sel;
+  }
+  if(q.type === 'radio'){
+    const wrap = document.createElement('div');
+    wrap.className = 'ans-options';
+    (q.options||[]).forEach(o=>{
+      const lbl = document.createElement('label');
+      lbl.className = 'ans-opt' + (answers[q.n]===o.key ? ' checked' : '');
+      const inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = 'q'+q.n; inp.value = o.key;
+      inp.checked = answers[q.n]===o.key;
+      inp.disabled = isReviewMode;
+      inp.addEventListener('change', ()=>{
+        setAnswer(q.n, o.key);
+        wrap.querySelectorAll('.ans-opt').forEach(el=>el.classList.remove('checked'));
+        lbl.classList.add('checked');
+      });
+      const span = document.createElement('span');
+      span.textContent = (o.label && o.label !== o.key) ? o.key + '. ' + o.label : o.key;
+      lbl.appendChild(inp); lbl.appendChild(span);
+      wrap.appendChild(lbl);
+    });
+    return wrap;
+  }
+  if(q.type === 'checkbox-pair'){
+    const wrap = document.createElement('div');
+    wrap.className = 'ans-options';
+    const pairKey = q.pairKey;
+    (q.options||[]).forEach(o=>{
+      const lbl = document.createElement('label');
+      const checkedNow = pairValueIncludes(pairKey, o.key);
+      lbl.className = 'ans-opt' + (checkedNow ? ' checked' : '');
+      const inp = document.createElement('input');
+      inp.type = 'checkbox'; inp.value = o.key;
+      inp.checked = checkedNow;
+      inp.disabled = isReviewMode;
+      inp.addEventListener('change', ()=> handlePairToggle(pairKey, q, wrap));
+      const span = document.createElement('span');
+      span.textContent = (o.label && o.label !== o.key) ? o.key + '. ' + o.label : o.key;
+      lbl.appendChild(inp); lbl.appendChild(span);
+      wrap.appendChild(lbl);
+    });
+    return wrap;
+  }
+  return document.createElement('div');
+}
+
+/* checkbox-pair helpers: lưu vào answers[firstNOfPair] dạng array, đồng bộ cả 2 số câu trong pairKey */
+function pairQuestionNs(pairKey){
+  return pairKey.split('-').map(s=>s.trim());
+}
+function pairValueIncludes(pairKey, key){
+  const ns = pairQuestionNs(pairKey);
+  const arr = answers[ns[0]+'-'+ns[1]] || [];
+  return arr.includes(key);
+}
+function handlePairToggle(pairKey, q, wrapEl){
+  const ns = pairQuestionNs(pairKey);
+  const storeKey = ns[0]+'-'+ns[1];
+  let arr = answers[storeKey] || [];
+  const checks = Array.from(wrapEl.querySelectorAll('input[type=checkbox]'));
+  const checked = checks.filter(c=>c.checked).map(c=>c.value);
+  if(checked.length > 2){
+    // giới hạn tối đa 2 — bỏ lựa chọn cũ nhất (lựa chọn đầu tiên trong arr không còn trong checked mới sẽ giữ, ta revert lựa chọn vừa thêm)
+    const lastChecked = checks.find(c => c.checked && !arr.includes(c.value));
+    if(lastChecked) lastChecked.checked = false;
+    arr = arr; // giữ nguyên
+  } else {
+    arr = checked;
+  }
+  answers[storeKey] = arr;
+  wrapEl.querySelectorAll('.ans-opt').forEach(el=>{
+    const cb = el.querySelector('input');
+    el.classList.toggle('checked', cb.checked);
+  });
+  // QUAN TRỌNG: mỗi câu trong cặp (vd 19 & 20) phải lưu ĐÚNG 1 đáp án
+  // riêng của nó — KHÔNG được gán chung 1 chuỗi nối "A,C" vào cả 2 câu,
+  // vì như vậy gradeAnswers() sẽ luôn chấm sai (so sánh "A,C" với đáp án
+  // đúng "A" sẽ không bao giờ khớp) và dữ liệu gửi lên Sheet cũng sai.
+  // Quy ước: arr[0] -> câu có số nhỏ hơn (ns[0]), arr[1] -> câu số lớn hơn (ns[1]).
+  // Thứ tự trong arr theo đúng thứ tự học sinh tick chọn trên UI; để đảm bảo
+  // ổn định, ta sắp xếp lại theo alphabet của key đáp án (A,B,C...) trước khi gán.
+  const sortedArr = [...arr].sort();
+  ns.forEach((n, idx)=>{
+    if(sortedArr[idx]){ answers[n] = sortedArr[idx]; }
+    else { delete answers[n]; }
+  });
+  saveProgress();
+  refreshAllQItemStates();
+  renderQMap();
+  renderSheetGrid();
+}
+
+function setAnswer(n, value){
+  if(value === '' || value == null){ delete answers[n]; }
+  else { answers[n] = value; }
+  saveProgress();
+  refreshQItemStateByN(n);
+  refreshSummaryBlank(n);
+  renderQMap();
+}
+
+// Cập nhật hiển thị đáp án đã chọn trong summary-block (nếu có blank {{n}})
+function refreshSummaryBlank(n){
+  const blankEl = document.querySelector(`.summary-blank#anchor-${n}`);
+  if(!blankEl) return;
+  const chosen = answers[n];
+  // Giữ nguyên text "(n)", thêm/xóa giá trị đã chọn
+  let inner = `(${n})`;
+  if(chosen) inner += ` <span style="color:var(--navy);font-weight:700">${escapeHtml(chosen)}</span>`;
+  blankEl.innerHTML = inner;
+}
+
+function refreshQItemStateByN(n){
+  const el = document.getElementById('anchor-'+n);
+  if(el) refreshQItemState(el, n);
+}
+function refreshAllQItemStates(){
+  document.querySelectorAll('.qitem').forEach(el=>{
+    const n = el.id.replace('anchor-','');
+    refreshQItemState(el, n);
+  });
+}
+function refreshQItemState(el, n){
+  el.classList.toggle('answered', !!answers[n]);
+  el.classList.toggle('flagged', !!flags[n]);
+  const flagBtn = el.querySelector('.qflag-btn');
+  if(flagBtn) flagBtn.classList.toggle('on', !!flags[n]);
+}
+
+function toggleFlag(n){
+  flags[n] = !flags[n];
+  if(!flags[n]) delete flags[n];
+  saveProgress();
+  refreshQItemStateByN(n);
+  renderQMap();
+}
+
+/* ---------- Question Map (sidebar) ---------- */
+function renderQMap(){
+  const map = document.getElementById('qmap');
+  map.innerHTML = '';
+
+  // Chỉ hiển thị các câu thuộc passage đang xem
+  const currentGroups = QUESTION_GROUPS.filter(g => g.passageIndex === currentTab);
+  const currentNs = currentGroups.flatMap(g => g.questions.map(q => q.n));
+
+  let answeredInPassage = 0;
+  currentNs.forEach(n => {
+    const cell = document.createElement('div');
+    cell.className = 'qmap-cell';
+    cell.textContent = n;
+    if(answers[n]){ cell.classList.add('answered'); answeredInPassage++; }
+    if(flags[n]) cell.classList.add('flagged');
+    cell.addEventListener('click', ()=> goToQuestion(n));
+    map.appendChild(cell);
+  });
+
+  // Progress: câu đã làm trong passage này / tổng câu passage này
+  document.getElementById('sb-map-progress').textContent =
+    answeredInPassage + '/' + currentNs.length;
+}
+
+function goToQuestion(n){
+  const groupIdx = QUESTION_GROUPS.findIndex(g => g.questions.some(q=>q.n===n));
+  if(groupIdx === -1) return;
+  const targetTab = QUESTION_GROUPS[groupIdx].passageIndex;
+  if(targetTab !== currentTab) switchTab(targetTab);
+  setTimeout(()=>{
+    const el = document.getElementById('anchor-'+n);
+    if(el){
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      el.style.boxShadow = '0 0 0 2px var(--gold)';
+      setTimeout(()=> el.style.boxShadow='', 900);
+    }
+  }, targetTab !== currentTab ? 80 : 0);
+  closeFlagsPanel();
+}
+
+/* ============================================================
+   4. TIMER
+   ============================================================ */
+function startTimer(){
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{
+    remainingSeconds--;
+    if(remainingSeconds <= 0){
+      remainingSeconds = 0;
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      autoSubmit();
+      return;
+    }
+    updateTimerDisplay();
+    saveProgress();
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const m = Math.floor(remainingSeconds/60).toString().padStart(2,'0');
+  const s = (remainingSeconds%60).toString().padStart(2,'0');
+  const el = document.getElementById('sb-timer');
+  el.textContent = m+':'+s;
+  el.classList.toggle('warn', remainingSeconds <= 600 && remainingSeconds > 0);
+}
+
+function autoSubmit(){
+  document.getElementById('overlay-submit').classList.remove('show');
+  showToast('Hết giờ — hệ thống tự động nộp bài...');
+  doSubmit(true);
+}
+
+/* ============================================================
+   5. HIGHLIGHT (4 màu, free-range, không ngắt dòng)
+   ============================================================ */
+let hlActiveColor = null;
+const hlToolbar = document.getElementById('hl-toolbar');
+
+document.querySelectorAll('.hl-swatch').forEach(sw=>{
+  sw.addEventListener('mousedown', e=> e.preventDefault()); // giữ selection
+  sw.addEventListener('click', ()=> applyHighlight(sw.dataset.c));
+});
+document.getElementById('hl-erase').addEventListener('mousedown', e=> e.preventDefault());
+document.getElementById('hl-erase').addEventListener('click', removeHighlight);
+
+function tryShowToolbarFromSelection(){
+  if(isReviewMode) return;
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed || sel.rangeCount===0){ hideToolbar(); return; }
+  const range = sel.getRangeAt(0);
+  const container = document.getElementById('split-container');
+  if(!container.contains(range.commonAncestorContainer)){ hideToolbar(); return; }
+  const rect = range.getBoundingClientRect();
+  if(rect.width===0 && rect.height===0){ hideToolbar(); return; }
+  showToolbarAt(rect);
+}
+
+// Bắt mouseup ở mức document (không chỉ split-container) để không bỏ lỡ
+// trường hợp học sinh kéo chọn rồi thả chuột hơi lệch ra ngoài khung.
+document.addEventListener('mouseup', (e)=>{
+  // bỏ qua nếu vừa click vào chính toolbar (tránh đóng ngay khi đang chọn màu)
+  if(hlToolbar.contains(e.target)) return;
+  setTimeout(tryShowToolbarFromSelection, 5);
+});
+// Hỗ trợ thiết bị cảm ứng (tablet/laptop màn cảm ứng)
+document.addEventListener('touchend', (e)=>{
+  if(hlToolbar.contains(e.target)) return;
+  setTimeout(tryShowToolbarFromSelection, 60);
+});
+
+function showToolbarAt(rect){
+  hlToolbar.classList.add('show');
+  // hl-toolbar dùng position:fixed -> tọa độ phải lấy trực tiếp từ
+  // getBoundingClientRect() (viewport-relative), KHÔNG cộng scrollX/scrollY.
+  const toolbarHeight = 40;
+  const toolbarWidth = 160;
+  let top = rect.top - toolbarHeight - 8;
+  if(top < 8) top = rect.bottom + 8; // nếu sát mép trên, hiện toolbar bên dưới vùng chọn thay vì bị che/lệch
+  let left = rect.left + rect.width/2 - toolbarWidth/2;
+  left = Math.max(8, Math.min(left, window.innerWidth - toolbarWidth - 8));
+  top = Math.min(top, window.innerHeight - toolbarHeight - 8);
+  hlToolbar.style.top = top + 'px';
+  hlToolbar.style.left = left + 'px';
+}
+function hideToolbar(){ hlToolbar.classList.remove('show'); }
+
+function applyHighlight(color){
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount===0) return;
+  const range = sel.getRangeAt(0);
+  if(range.collapsed) return;
+
+  // Nếu vùng chọn đã nằm gọn trong 1 mark cùng màu -> coi như "click lại để tắt"
+  const ancestor = range.commonAncestorContainer;
+  const parentMark = ancestor.nodeType===1 ? ancestor.closest?.('mark') : ancestor.parentElement?.closest?.('mark');
+  if(parentMark && parentMark.classList.contains('hl-'+color) && sel.toString() === parentMark.textContent){
+    unwrapMark(parentMark);
+    sel.removeAllRanges();
+    hideToolbar();
+    saveHighlights();
+    return;
+  }
+
+  wrapRangeWithMark(range, color);
+  sel.removeAllRanges();
+  hideToolbar();
+  saveHighlights();
+}
+
+function removeHighlight(){
+  const sel = window.getSelection();
+  if(!sel || sel.rangeCount===0) return;
+  const range = sel.getRangeAt(0);
+  const container = range.commonAncestorContainer;
+  const marks = (container.nodeType===1 ? container : container.parentElement).querySelectorAll?.('mark') || [];
+  // tắt mọi mark giao với selection
+  const allMarks = document.querySelectorAll('#split-container mark');
+  allMarks.forEach(m=>{
+    if(sel.containsNode(m, true) || range.intersectsNode?.(m)){
+      unwrapMark(m);
+    }
+  });
+  sel.removeAllRanges();
+  hideToolbar();
+  saveHighlights();
+}
+
+function unwrapMark(mark){
+  const parent = mark.parentNode;
+  while(mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+  parent.removeChild(mark);
+  parent.normalize();
+}
+
+/* Wrap selection an toàn dùng splitText + insertBefore/appendChild
+   (tránh lỗi cắt text giữa từ do TreeWalker boundary handling) */
+function wrapRangeWithMark(range, color){
+  const startNode = range.startContainer;
+  const endNode = range.endContainer;
+
+  // Trường hợp đơn giản: selection nằm trong 1 text node
+  if(startNode === endNode && startNode.nodeType === 3){
+    // QUAN TRỌNG: Range là "live" — gọi splitText() trên node mà range đang
+    // trỏ vào sẽ khiến trình duyệt tự động cập nhật lại range.startOffset/
+    // endOffset theo cấu trúc DOM mới. Vì vậy phải chụp lại (snapshot) 2 giá
+    // trị offset thành biến thường NGAY TỪ ĐẦU, không được đọc range.xxx sau
+    // khi đã gọi splitText (đây chính là nguyên nhân gây lỗi highlight bị cắt
+    // chỉ còn vài ký tự thay vì toàn bộ vùng đã bôi đen).
+    const startOffset = range.startOffset;
+    const endOffset = range.endOffset;
+    const text = startNode;
+    const after = text.splitText(startOffset);
+    after.splitText(endOffset - startOffset);
+    const mark = document.createElement('mark');
+    mark.className = 'hl-' + color;
+    text.parentNode.insertBefore(mark, after);
+    mark.appendChild(after);
+    return;
+  }
+
+  // Trường hợp selection trải nhiều node: dùng TreeWalker thu thập
+  // các text node nằm trong range, rồi wrap từng đoạn giao nhau.
+  const root = range.commonAncestorContainer.nodeType === 1
+    ? range.commonAncestorContainer
+    : range.commonAncestorContainer.parentNode;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node){
+      return range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes = [];
+  let n;
+  while((n = walker.nextNode())) nodes.push(n);
+
+  // Snapshot toàn bộ offset cần thiết TRƯỚC khi gọi bất kỳ splitText() nào,
+  // vì range là live và sẽ tự cập nhật offset theo DOM mới ngay khi node
+  // bị tách — đọc range.startOffset/endOffset giữa chừng vòng lặp là không an toàn.
+  const rangeStartContainer = range.startContainer;
+  const rangeEndContainer = range.endContainer;
+  const rangeStartOffset = range.startOffset;
+  const rangeEndOffset = range.endOffset;
+
+  const segments = nodes.map(node=>{
+    const start = (node === rangeStartContainer) ? rangeStartOffset : 0;
+    const end = (node === rangeEndContainer) ? rangeEndOffset : node.length;
+    return { node, start, end };
+  });
+
+  segments.forEach(({node, start, end})=>{
+    if(start >= end) return;
+    let target = node;
+    if(end < node.length){ target.splitText(end); }
+    if(start > 0){ target = target.splitText(start); }
+    const mark = document.createElement('mark');
+    mark.className = 'hl-' + color;
+    target.parentNode.insertBefore(mark, target);
+    mark.appendChild(target);
+  });
+}
+
+function saveHighlights(){
+  const passagePanel = document.getElementById('panel-passage');
+  const passageBody = passagePanel?.querySelector('.passage-body');
+  const passageHtml = passageBody?.innerHTML || '';
+
+  // Cập nhật cache in-memory ngay lập tức để switchTab không bị dùng bản cũ
+  if(passagePanel) passageHtmlCache[currentTab] = passagePanel.innerHTML;
+
+  // Lưu vào localStorage để khôi phục khi reload trang
+  let store = JSON.parse(localStorage.getItem(LS_PREFIX+'highlights') || '{}');
+  store[currentTab] = { passage: passageHtml, questionsSnapshotTime: Date.now() };
+  store[currentTab].marksPassage = extractMarksMap(passagePanel);
+  store[currentTab].marksQuestions = extractMarksMap(document.getElementById('panel-questions'));
+  localStorage.setItem(LS_PREFIX+'highlights', JSON.stringify(store));
+}
+
+function extractMarksMap(container){
+  // Lưu danh sách {path, color, text} đơn giản hoá: dùng cách lưu toàn bộ
+  // innerHTML tĩnh phần passage (an toàn vì passage không có input).
+  // Với panel câu hỏi (có input), ta chỉ lưu mark nằm trong .qtext (text tĩnh).
+  const result = [];
+  container.querySelectorAll('mark').forEach((m, idx)=>{
+    result.push({ idx, color: m.className.replace('hl-',''), text: m.textContent });
+  });
+  return result;
+}
+
+/* Khôi phục highlight: đơn giản hoá — vì passage HTML tĩnh, ta lưu/khôi phục
+   trực tiếp bằng cách re-render passage rồi áp lại mark theo text match
+   tuần tự (best-effort). Đây là phương án ổn định cho nội dung tĩnh. */
+function restoreHighlights(){
+  const store = JSON.parse(localStorage.getItem(LS_PREFIX+'highlights') || '{}');
+
+  // Khôi phục highlight cho tab hiện tại
+  const data = store[currentTab];
+  if(data){
+    reapplyMarksByOrder(document.getElementById('panel-passage'), data.marksPassage || []);
+    reapplyMarksByOrder(document.getElementById('panel-questions'), data.marksQuestions || []);
+    // Cập nhật cache sau khi đã re-apply marks
+    const panel = document.getElementById('panel-passage');
+    if(panel) passageHtmlCache[currentTab] = panel.innerHTML;
+  }
+}
+
+function reapplyMarksByOrder(container, marksList){
+  marksList.forEach(item=>{
+    const range = findTextRange(container, item.text);
+    if(range){ wrapRangeWithMark(range, item.color); }
+  });
+}
+
+function findTextRange(container, searchText){
+  if(!searchText) return null;
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+  let node;
+  while((node = walker.nextNode())){
+    const idx = node.textContent.indexOf(searchText);
+    if(idx !== -1){
+      const range = document.createRange();
+      range.setStart(node, idx);
+      range.setEnd(node, idx + searchText.length);
+      return range;
+    }
+  }
+  return null;
+}
+
+/* ============================================================
+   ⚠️ 6. COPY PROTECTION — KHÓA, KHÔNG ĐƯỢC XÓA/SỬA/BỎ QUA
+   ------------------------------------------------------------
+   AI STUDIO / BẤT KỲ CÔNG CỤ MERGE NÀO: đây là tính năng vận
+   hành bắt buộc của G.EDU — ngăn học sinh copy đáp án từ passage
+   dán sang phần trả lời. TUYỆT ĐỐI không được xóa, comment lại,
+   rút gọn, hay bỏ sót khối này khi xử lý/merge nội dung đề thi.
+   Nếu cần thêm nội dung đề thi, chỉ sửa các biến ở mục "0. CONFIG",
+   "1. PASSAGES & QUESTIONS DATA" và "2. ĐÁP ÁN ĐÚNG" — KHÔNG đụng
+   vào khối COPY PROTECTION này.
+
+   Cơ chế tự bảo vệ: toàn bộ logic nằm trong hàm initCopyProtection()
+   được gọi lại ở NHIỀU điểm chốt (lúc tải trang, lúc vào màn thi,
+   mỗi lần chuyển tab) + có watchdog setInterval tự kiểm tra và tự
+   gắn lại listener nếu phát hiện bị thiếu — phòng trường hợp công
+   cụ merge bên ngoài vô tình xóa mất đoạn code này.
+   ============================================================ */
+function initCopyProtection(){
+  const container = document.getElementById('split-container');
+  if(!container) return;
+  if(container.dataset.copyProtected === '1') return; // đã gắn rồi, tránh gắn trùng
+
+  ['copy','cut','contextmenu'].forEach(evt=>{
+    container.addEventListener(evt, copyProtectionBlockHandler);
+  });
+  document.addEventListener('keydown', copyProtectionKeydownHandler);
+
+  container.dataset.copyProtected = '1';
+}
+
+function copyProtectionBlockHandler(e){
+  const tag = e.target.tagName;
+  if(tag==='INPUT' || tag==='SELECT' || tag==='TEXTAREA') return; // cho phép thao tác bình thường trong field
+  e.preventDefault();
+}
+
+function copyProtectionKeydownHandler(e){
+  const tag = e.target.tagName;
+  if(tag==='INPUT' || tag==='SELECT' || tag==='TEXTAREA') return;
+  const container = document.getElementById('split-container');
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='c'){
+    if(container && container.contains(e.target)) e.preventDefault();
+  }
+}
+
+initCopyProtection();
+
+// Watchdog: kiểm tra định kỳ mỗi 3 giây, nếu vì lý do gì đó cờ
+// dataset.copyProtected bị mất (vd DOM bị render/thay thế lại) thì
+// tự động gắn lại listener ngay lập tức, không cần reload trang.
+setInterval(()=>{
+  const container = document.getElementById('split-container');
+  if(container && container.dataset.copyProtected !== '1'){
+    console.warn('[G.EDU LOCK] Phát hiện tính năng khóa copy bị mất — đã tự động kích hoạt lại.');
+    initCopyProtection();
+  }
+}, 3000);
+
+/* ============================================================
+   7. LOCALSTORAGE — SAVE / RESTORE (2 scenario)
+   ============================================================ */
+function saveProgress(){
+  const data = {
+    name: studentInfo.name,
+    class: studentInfo.class,
+    answers, flags,
+    remainingSeconds,
+    isSubmitted,
+    lastPayload,
+    savedAt: Date.now()
+  };
+  localStorage.setItem(LS_PREFIX+'progress', JSON.stringify(data));
+}
+
+function loadProgressFor(name, cls){
+  const raw = localStorage.getItem(LS_PREFIX+'progress');
+  if(!raw) return null;
+  try{
+    const data = JSON.parse(raw);
+    if(data.name === name && data.class === cls) return data;
+  }catch(e){}
+  return null;
+}
+
+/* ============================================================
+   8. SUBMIT FLOW
+   ============================================================ */
+document.getElementById('btn-submit').addEventListener('click', ()=>{
+  const answeredCount = Object.keys(answers).filter(k=>!k.includes('-')).length;
+  document.getElementById('modal-answered-count').textContent = answeredCount;
+  const unansweredEl = document.getElementById('modal-unanswered-warn');
+  const missing = TOTAL_QUESTIONS - answeredCount;
+  unansweredEl.innerHTML = missing > 0 ? `Còn <b>${missing}</b> câu chưa trả lời.` : '';
+  verifyLockedNotices();
+  document.getElementById('overlay-submit').classList.add('show');
+});
+document.getElementById('btn-cancel-submit').addEventListener('click', ()=>{
+  document.getElementById('overlay-submit').classList.remove('show');
+});
+document.getElementById('btn-confirm-submit').addEventListener('click', ()=>{
+  document.getElementById('overlay-submit').classList.remove('show');
+  doSubmit(false);
+});
+
+function gradeAnswers(){
+  let correctCount = 0;
+  for(let n=1; n<=TOTAL_QUESTIONS; n++){
+    const correct = (CORRECT_ANSWERS[n] || '').toString().trim().toLowerCase();
+    const given = (answers[n] || '').toString().trim().toLowerCase();
+    if(correct && given && correct === given) correctCount++;
+  }
+  return correctCount;
+}
+
+function normalizeAnswersForSubmission(){
+  // chuyển answers (có thể chứa key dạng "19-20" mảng) thành object phẳng numeric keys
+  const out = {};
+  for(let n=1; n<=TOTAL_QUESTIONS; n++){
+    out[n] = answers[n] || '';
+  }
+  return out;
+}
+
+function doSubmit(isAuto){
+  if(isSubmitted) return;
+  isSubmitted = true;
+  if(timerInterval) clearInterval(timerInterval);
+
+  const correctCount = gradeAnswers();
+  const payload = {
+    test_name: TEST_NAME,
+    name: studentInfo.name,
+    cls: studentInfo.class,
+    totalScore: correctCount,
+    timestamp: new Date().toISOString(),
+    answers: normalizeAnswersForSubmission()
+  };
+  lastPayload = payload;
+  saveProgress();
+  sendToSheet(payload);
+  showResultScreen(correctCount);
+}
+
+/* ---------- GAS submission (GET, fetch primary + Image fallback) ---------- */
+function sendToSheet(payload){
+  const queryParams = new URLSearchParams();
+  queryParams.append('test_name', payload.test_name);
+  queryParams.append('name', payload.name);
+  queryParams.append('cls', payload.cls);
+  queryParams.append('totalScore', payload.totalScore);
+  queryParams.append('timestamp', payload.timestamp);
+  queryParams.append('answers', JSON.stringify(payload.answers));
+  const finalUrl = `${GAS_URL}?${queryParams.toString()}`;
+
+  fetch(finalUrl, { method:'GET', mode:'no-cors', keepalive:true })
+    .then(()=> console.log('Đã gửi dữ liệu qua Fetch GET'))
+    .catch((err)=>{
+      console.error('Lỗi Fetch GET, fallback Image beacon:', err);
+      try{ const img = new Image(); img.src = finalUrl; }catch(e){ console.error('Lỗi Image beacon:', e); }
+    });
+}
+
+/* ============================================================
+   9. RESULT / ANSWER SHEET / REVIEW SCREENS
+   ============================================================ */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showResultScreen(correctCount){
+  document.getElementById('result-score').textContent = correctCount + '/' + TOTAL_QUESTIONS;
+  document.getElementById('result-band').textContent = computeBandScore(correctCount);
+  document.getElementById('result-name').textContent = studentInfo.name;
+  document.getElementById('result-test-name').textContent = TEST_LABEL;
+  document.getElementById('sheet-name').textContent = studentInfo.name;
+  document.getElementById('sheet-class').textContent = studentInfo.class;
+  showScreen('screen-result');
+  verifyLockedNotices();
+}
+
+/* Band Score ước tính theo thang quy đổi IELTS Academic Reading chuẩn (40 câu).
+   TODO[AI STUDIO]: có thể tinh chỉnh bảng quy đổi nếu đề có thang điểm riêng. */
+function computeBandScore(correct){
+  // Bảng quy đổi IELTS Academic Reading chuẩn (40 câu)
+  const table = [
+    [39,40,9.0],[37,38,8.5],[35,36,8.0],[33,34,7.5],[30,32,7.0],
+    [27,29,6.5],[23,26,6.0],[20,22,5.5],[16,19,5.0],[13,15,4.5],
+    [10,12,4.0],[7,9,3.5],[5,6,3.0],[3,4,2.5]
+  ];
+  for(const [min,max,band] of table){
+    if(correct >= min && correct <= max) return band.toFixed(1);
+  }
+  return correct <= 2 ? '2.0' : '—';
+}
+
+document.getElementById('btn-go-sheet').addEventListener('click', ()=>{
+  renderSheetGrid();
+  showScreen('screen-sheet');
+  verifyLockedNotices();
+});
+
+function renderSheetGrid(){
+  const grid = document.getElementById('sheet-grid');
+  grid.innerHTML = '';
+  for(let n=1; n<=TOTAL_QUESTIONS; n++){
+    const cell = document.createElement('div');
+    cell.className = 'sheet-cell';
+    const val = answers[n];
+    cell.innerHTML = `<div class="n">Câu ${n}</div><div class="v ${val?'':'empty'}">${val ? escapeHtml(val) : 'Bỏ trống'}</div>`;
+    grid.appendChild(cell);
+  }
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.getElementById('btn-go-review').addEventListener('click', ()=>{
+  enterReviewMode();
+});
+
+function enterReviewMode(){
+  isReviewMode = true;
+  document.getElementById('review-banner').classList.add('show');
+  document.getElementById('split-container').classList.add('locked-select');
+  document.getElementById('btn-submit').style.display = 'none';
+  renderPassage();
+  renderQuestions();
+  restoreHighlights();
+  showScreen('screen-exam');
+}
+
+document.getElementById('btn-back-to-result').addEventListener('click', ()=>{
+  showScreen('screen-result');
+});
+
+/* ============================================================
+   10. FLAGGED QUESTIONS PANEL
+   ============================================================ */
+document.getElementById('btn-open-flags').addEventListener('click', renderFlagsPanel);
+document.getElementById('btn-close-flags').addEventListener('click', closeFlagsPanel);
+function closeFlagsPanel(){ document.getElementById('overlay-flags').classList.remove('show'); }
+
+function renderFlagsPanel(){
+  const body = document.getElementById('flagpanel-body');
+  const flaggedNs = Object.keys(flags).filter(n=>flags[n]).map(Number).sort((a,b)=>a-b);
+  if(flaggedNs.length === 0){
+    body.innerHTML = `<div class="flagpanel-empty">${LOCKED_NOTICES['flagpanel-empty']}</div>`;
+  } else {
+    body.innerHTML = '';
+    flaggedNs.forEach(n=>{
+      const row = document.createElement('div');
+      row.className = 'flagitem';
+      const ans = answers[n];
+      row.innerHTML = `
+        <div class="flagitem-left">
+          <div class="flagitem-num">${n}</div>
+          <div class="flagitem-ans ${ans?'':'empty'}">${ans ? 'Đã trả lời: '+escapeHtml(ans) : 'Chưa trả lời'}</div>
+        </div>
+        <div class="flagitem-go">Đi tới →</div>`;
+      row.addEventListener('click', ()=> goToQuestion(n));
+      body.appendChild(row);
+    });
+  }
+  document.getElementById('overlay-flags').classList.add('show');
+}
+
+/* ============================================================
+   11. RESIZER (split panel)
+   ============================================================ */
+const resizer = document.getElementById('resizer');
+const splitContainer = document.getElementById('split-container');
+const panelLeft = document.getElementById('panel-passage');
+const panelRight = document.getElementById('panel-questions');
+let isResizing = false;
+
+resizer.addEventListener('mousedown', (e)=>{
+  isResizing = true;
+  resizer.classList.add('active');
+  document.body.style.userSelect = 'none';
+});
+document.addEventListener('mousemove', (e)=>{
+  if(!isResizing) return;
+  const containerRect = splitContainer.getBoundingClientRect();
+  let leftWidthPct = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+  leftWidthPct = Math.max(25, Math.min(75, leftWidthPct));
+  panelLeft.style.width = leftWidthPct + '%';
+  panelRight.style.width = (100 - leftWidthPct) + '%';
+  localStorage.setItem(LS_PREFIX+'splitpos', leftWidthPct);
+});
+document.addEventListener('mouseup', ()=>{
+  if(isResizing){
+    isResizing = false;
+    resizer.classList.remove('active');
+    document.body.style.userSelect = '';
+  }
+});
+function restoreSplitPos(){
+  const saved = localStorage.getItem(LS_PREFIX+'splitpos');
+  if(saved){
+    panelLeft.style.width = saved + '%';
+    panelRight.style.width = (100 - parseFloat(saved)) + '%';
+  }
+}
+
+/* ============================================================
+   12. TOAST
+   ============================================================ */
+let toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 3200);
+}
+
+/* ============================================================
+   13. LOGIN / BOOTSTRAP
+   ============================================================ */
+document.getElementById('btn-start').addEventListener('click', attemptLogin);
+document.getElementById('input-class').addEventListener('keydown', (e)=>{ if(e.key==='Enter') attemptLogin(); });
+
+function attemptLogin(){
+  const nameInp = document.getElementById('input-name');
+  const classInp = document.getElementById('input-class');
+  const name = nameInp.value.trim().toUpperCase();
+  const cls = classInp.value.trim().toUpperCase();
+  const errEl = document.getElementById('login-error');
+
+  if(!name || !cls){
+    errEl.textContent = 'Vui lòng nhập đầy đủ Họ tên và Lớp.';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+  studentInfo = { name, class: cls };
+
+  document.getElementById('sb-student-name').textContent = name;
+  document.getElementById('sb-student-class').textContent = cls;
+
+  const existing = loadProgressFor(name, cls);
+  if(existing && existing.isSubmitted){
+    // Scenario 2: đã nộp -> khôi phục thẳng kết quả
+    answers = existing.answers || {};
+    flags = existing.flags || {};
+    isSubmitted = true;
+    lastPayload = existing.lastPayload;
+    bootstrapExamUI(false);
+    const correctCount = existing.lastPayload ? existing.lastPayload.totalScore : gradeAnswers();
+    showResultScreen(correctCount);
+    return;
+  }
+
+  if(existing && !existing.isSubmitted){
+    // Scenario 1: chưa nộp -> khôi phục bài làm dở
+    answers = existing.answers || {};
+    flags = existing.flags || {};
+    remainingSeconds = typeof existing.remainingSeconds === 'number' ? existing.remainingSeconds : DURATION_MIN*60;
+    showToast('Đã khôi phục bài làm trước đó.');
+  } else {
+    answers = {}; flags = {};
+    remainingSeconds = DURATION_MIN * 60;
+  }
+
+  bootstrapExamUI(true);
+}
+
+function bootstrapExamUI(startTimerNow){
+  showScreen('screen-exam');
+  renderTabs();
+  renderPassage();
+  renderQuestions();
+  renderQMap();
+  restoreSplitPos();
+  restoreHighlights();
+  if(startTimerNow) startTimer();
+  saveProgress();
+  verifyLockedNotices();
+  initCopyProtection();
+}
+
+/* Lưu thời gian còn lại ngay khi học sinh đóng tab / reload trang —
+   tránh mất vài giây do setInterval chưa kịp save ở giây cuối cùng.
+   Dùng synchronous localStorage.setItem trong beforeunload là an toàn. */
+window.addEventListener('beforeunload', ()=>{
+  if(!isSubmitted && studentInfo.name){
+    saveProgress();
+  }
+});
+
+/* fix tỉ lệ màn hình: đảm bảo nút Nộp bài luôn trong viewport bằng flex column
+   + media query (max-height:720px) đã xử lý ở CSS. Không cần JS bổ sung trừ khi
+   cần test thực tế trên thiết bị cụ thể. */
+</script>
+</body>
+</html>
